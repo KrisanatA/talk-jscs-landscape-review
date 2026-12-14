@@ -1,0 +1,320 @@
+---
+title: "Landscape of R packages for exploring spatio-temporal networks"
+subtitle: "JSCS talk"
+author: "Krisanat Anukarnsakulchularp"
+institute: "Monash University"
+format:
+  revealjs:
+    theme: simple
+    css: sketch.css
+    width: 1280
+    height: 720
+    slide-number: true
+filters:
+  - roughnotation
+revealjs-plugins:
+  - codewindow
+execute:
+  echo: false
+  message: false
+  warning: false
+  freeze: auto
+---
+
+## Questions: what's in this network?
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.codewindow .r}
+igraph
+```
+IGRAPH 1a2b3c DNW- 16 412 --
++ attr: name (v/c), geometry (v/x),
+| weight (e/n), time (e/n)
++ edges from 1a2b3c (vertex names):
+[1] ADL->BNE ADL->CBR ADL->DRW ...
+```
+:::
+:::
+::: {.column width="50%"}
+::: {.codewindow .r}
+tidygraph
+```
+# A tbl_graph: 16 nodes and 412 edges
+# Node Data: 16 x 3 (active)
+  name    lon   lat
+1 ADL   139. -34.9
+2 DRW   131. -12.4
+# Edge Data: 412 x 5
+  origin dest  weight month
+1 ADL    MEL      730 2019 Apr
+```
+:::
+:::
+::::
+
+::: {.scoreboard}
+| Question | igraph | tidygraph |
+|---|---|---|
+| Where is Darwin? | `geometry (v/x)` ✗ | [`131. -12.4`]{.rn-fragment rn-type=circle rn-color=red} ✓ |
+| Flights Adelaide → Melbourne? | `weight (e/n)` ✗ | [`730`]{.rn-fragment rn-type=circle rn-color=red} ✓ |
+| When? | `time (e/n)` ✗ | [`2019 Apr`]{.rn-fragment rn-type=circle rn-color=red} ✓ |
+:::
+
+::: {.todo .fragment}
+16 nodes? Only 8 airports! → `class(x)` punchline
+:::
+
+::: {.notes}
+Same network, printed two ways. Which print can answer these three questions?
+The igraph code that does get each answer goes here (Step 2).
+:::
+
+## This talk: which R packages can explore a network in space and time?
+
+- **Data**: what is spatio-temporal network data
+- **R packages**: how we picked the packages
+- **EDA review**: store, wrangle, plot and model
+- **Gaps**: what's next
+
+::: {.notes}
+The question for the whole talk, and the four parts that answer it.
+:::
+
+## First, why this problem
+
+- This type of data is everywhere
+  - Disease: contact network
+  - Traffic: road network
+  - Animal: habitat network
+- I like to represent things as a network
+
+::: {.notes}
+Networks in space and time show up in disease, traffic and ecology.
+And honestly, I like turning things into networks.
+:::
+
+##
+
+::: {.box .roadmap}
+roughnet roadmap: this talk → Data, R packages, comparison (store, wrangle, plot, model), the gaps
+:::
+
+::: {.notes}
+Here is the map of the talk.
+:::
+
+##
+
+::: {.box .roadmap}
+roughnet roadmap: Data highlighted in red, [we are here]{.todo}
+:::
+
+::: {.notes}
+We start with the data.
+:::
+
+## Spatio-temporal network
+
+- It asks **who**, **when**, and **where**
+- **Network**: a set of associations between entities. *Who* is connected?
+- **Temporal**: the associations and entities come and go. *When*?
+- **Spatial**: these entities have a location. *Where*?
+
+::: {.notes}
+Three dimensions at once: network structure, time and space.
+:::
+
+## Explore data
+
+4 steps [workflow]{.todo}: store, wrangle, plot, and model
+
+::: {.box style="width: 70%; min-height: 380px;"}
+roughnet EDA cycle: store → wrangle → plot → model → (back to store)
+:::
+
+::: {.notes}
+Exploring data is a loop through four steps. We review packages for each one.
+:::
+
+##
+
+::: {.box .roadmap}
+roughnet roadmap: R packages highlighted in red, [next]{.todo}
+:::
+
+::: {.notes}
+Next: how we found the packages.
+:::
+
+## Finding packages
+
+- **CRAN Task Views**: the igraph, statnet and stocnet ecosystems
+- **pkgsearch**: "(network OR graph)" + a keyword for each process
+- **Author**: packages that we knew
+
+::: {.box style="width: 65%; min-height: 260px;"}
+grViz selection flow chart (paper code, ims-review.qmd 495–605)
+:::
+
+::: {.notes}
+Three sources, then screening. The flow chart shows how many survived each step.
+:::
+
+## R packages as spatio-temporal network
+
+- **Network**: nodes are the reviewed packages; edges are package dependencies
+- **Time**: CRAN release dates
+- **Space**: the maintainer's country
+
+::: {.box style="width: 65%; min-height: 260px;"}
+packages map network (ggraph + sfnetworks world map; try roughsf)
+:::
+
+::: {.notes}
+The packages themselves form a spatio-temporal network, so we can use it as our running example.
+:::
+
+##
+
+::: {.box .roadmap}
+roughnet roadmap: comparison subtree (store, wrangle, plot, model) highlighted in red, [next]{.todo}
+:::
+
+::: {.notes}
+Now the comparison, one EDA step at a time.
+:::
+
+## Storage
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.box .tall}
+plot_depnet(stage_graph("storage"))
+:::
+:::
+::: {.column width="42%"}
+- igraph and network at the centres
+- intergraph and manynet bridge the two
+- Space: sfnetworks
+- Time: networkDynamic
+:::
+::::
+
+::: {.notes}
+Two families: igraph and network. Only a few packages translate between them.
+:::
+
+## Wrangling
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.box .tall}
+plot_depnet(stage_graph("wrangling"))
+:::
+:::
+::: {.column width="42%"}
+- Same split (igraph and network)
+- tidygraph, tidy framework, builds on igraph, and sfnetworks builds on tidygraph
+- manynet bridges both families
+:::
+::::
+
+::: {.notes}
+The same split shows up again. tidygraph is the closest to tidyverse conventions.
+:::
+
+## Visualisation
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.box .tall}
+plot_depnet(stage_graph("visualisation"), highlight = bridges)
+:::
+:::
+::: {.column width="42%"}
+- igraph and ggplot2 at the centre
+- `n_bridge` packages bridge the two [(highlight them in red)]{.todo}
+:::
+::::
+
+::: {.notes}
+Plotting packages cluster around igraph and ggplot2, with a handful bridging the two.
+:::
+
+## Model
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.box .tall}
+plot_depnet(stage_graph("model"))
+:::
+:::
+::: {.column width="42%"}
+- igraph and ergm (statnet)
+- `n_isolated` out of `n_model` packages stand alone
+:::
+::::
+
+::: {.notes}
+Modelling is the most scattered stage: many packages depend on nothing else in the set.
+:::
+
+##
+
+::: {.box .roadmap}
+roughnet roadmap: the gaps highlighted in red, [finally]{.todo}
+:::
+
+::: {.notes}
+Finally, what is missing.
+:::
+
+## Summary
+
+:::: {.columns .arrow-list}
+::: {.column width="60%"}
+- The centre is igraph:
+  - very fast
+  - outdated interface
+  - tidygraph with better interface
+- Disjoint space and time:
+  - spatial: sfnetworks
+  - time: networkDynamic and DyNet
+  - spatio-temporal: none
+:::
+::: {.column width="40%"}
+- Modelling is scattered
+  - every model has its own interface
+:::
+::::
+
+::: {.notes}
+igraph is the hub, space and time live in separate packages, and models each have their own interface.
+:::
+
+## Fixes
+
+- Add time to tidygraph → sfnetworks and ggraph get it too
+- A tidymodels-style interface for network models
+- These allow for a better and easier EDA workflow
+
+### Limitations
+
+- Packages only on CRAN
+
+::: {.notes}
+Two fixes that would help most, and the main limitation of the review.
+:::
+
+##
+
+::: {.closing}
+Creative Commons, non-commercial licence (CC BY-NC 4.0)
+
+[github link to this talk's slides]{.todo}
+:::
+
+::: {.notes}
+Thanks! Slides and code are on GitHub.
+:::
