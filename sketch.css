@@ -1,0 +1,65 @@
+/* Storyboard sketch style: blue handwriting, red notes-to-self, outlined boxes */
+@import url('https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap');
+
+:root {
+  --sketch-blue: #5B9BD5;
+  --sketch-red: #C0392B;
+}
+
+.reveal,
+.reveal h1, .reveal h2, .reveal h3,
+.reveal p, .reveal li, .reveal td, .reveal th {
+  font-family: 'Gochi Hand', cursive;
+  color: var(--sketch-blue);
+}
+
+.reveal h2 {
+  font-size: 1.6em;
+  text-transform: none;
+  margin-bottom: 0.5em;
+}
+
+.reveal ul ul { font-size: 0.9em; }
+
+/* red notes-to-self */
+.reveal .todo { color: var(--sketch-red); }
+
+/* placeholder for a figure / output still to be made */
+.reveal .box {
+  border: 2.5px solid var(--sketch-blue);
+  border-radius: 6px 14px 8px 18px / 16px 6px 14px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1em;
+  margin: 0.5em auto;
+  min-height: 200px;
+  font-size: 0.8em;
+}
+.reveal .box.tall  { min-height: 480px; }
+.reveal .box.roadmap {
+  width: 85%;
+  min-height: 560px;
+  margin-top: 40px;
+}
+
+/* codewindow tweaks */
+.reveal .codewindow { font-size: 0.4em; margin-bottom: 18px; }
+.reveal .codewindow .textarea { padding: 12px 16px; }
+.reveal .small-code pre, .reveal .small-code code { font-size: 0.55em; line-height: 1.25; }
+
+/* slide 2 scoreboard */
+.reveal table.scoreboard,
+.reveal .scoreboard table { font-size: 0.6em; margin: 0 auto; }
+.reveal .scoreboard th, .reveal .scoreboard td {
+  border-bottom: 1.5px dashed var(--sketch-blue);
+  padding: 4px 18px;
+}
+.reveal .scoreboard code { color: inherit; font-size: 0.95em; }
+
+/* sub-points drawn with "L>" arrows in the draft */
+.reveal .arrow-list ul { list-style: none; }
+.reveal .arrow-list ul ul li::before { content: "\21B3  "; }
+
+.reveal .closing { text-align: center; margin-top: 200px; }
