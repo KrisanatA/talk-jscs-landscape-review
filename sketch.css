@@ -22,7 +22,7 @@
 .reveal ul ul { font-size: 0.9em; }
 
 /* red notes-to-self */
-.reveal .todo { color: var(--sketch-red); }
+.reveal .todo, .reveal .todo p, .reveal .todo code { color: var(--sketch-red); }
 
 /* placeholder for a figure / output still to be made */
 .reveal .box {
@@ -57,9 +57,11 @@
   padding: 4px 18px;
 }
 .reveal .scoreboard code { color: inherit; font-size: 0.95em; }
+.reveal .scoreboard td:last-child .rn-fragment { margin-right: 0.4em; }
 
 /* sub-points drawn with "L>" arrows in the draft */
-.reveal .arrow-list ul { list-style: none; }
+.reveal .arrow-list ul ul { list-style: none; padding-left: 0.6em; }
+.reveal .arrow-list ul ul li { text-indent: -1.1em; padding-left: 1.1em; }
 .reveal .arrow-list ul ul li::before { content: "\21B3  "; }
 
 .reveal .closing { text-align: center; margin-top: 200px; }
