@@ -99,7 +99,7 @@ print_marked(tg, n = darwin_row, list(
 - **Data**: what is spatio-temporal network data
 - **R packages**: how we picked the packages
 - **EDA review**: store, wrangle, plot and model
-- **Gaps**: what's next
+- **Conclusion**: what's next
 
 ## First, why this problem
 
@@ -115,7 +115,7 @@ print_marked(tg, n = darwin_row, list(
 ##
 
 ::: {.box .roadmap}
-roughnet roadmap: this talk → Data, R packages, comparison (store, wrangle, plot, model), the gaps
+roughnet roadmap: this talk → Data, R packages, comparison (store, wrangle, plot, model), conclusion
 :::
 
 ##
@@ -327,7 +327,7 @@ plot_depnet(stage_graph("model"))
 ##
 
 ::: {.box .roadmap}
-roughnet roadmap: the gaps highlighted in red, [finally]{.todo}
+roughnet roadmap: conclusion highlighted in red, [finally]{.todo}
 :::
 
 ## Summary
