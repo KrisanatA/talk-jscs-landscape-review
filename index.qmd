@@ -160,13 +160,104 @@ grViz selection flow chart (paper code, ims-review.qmd 495–605)
 
 ## R packages as spatio-temporal network
 
+:::: {.columns}
+::: {.column width="32%"}
 - **Network**: nodes are the reviewed packages; edges are package dependencies
 - **Time**: CRAN release dates
 - **Space**: the maintainer's country
-
-::: {.box style="width: 65%; min-height: 260px;"}
-packages map network (ggraph + sfnetworks world map; try roughsf)
 :::
+::: {.column width="68%"}
+```{r}
+#| label: depnet-spacetime
+#| fig-width: 12
+#| fig-height: 6.5
+#| out-width: "100%"
+# the paper's figure, code copied from ims-review.qmd (fig-depnet-spacetime)
+library(ggraph)
+dep <- readRDS("data/package_dependencies_data.rds")
+
+cutoffs <- c(2010, 2015, 2020, 2024)
+year_of <- function(d) as.numeric(format(d, "%Y"))
+
+# one point per country: the mean position of its packages
+country_xy <- dep$node_coords |>
+  as_tibble() |>
+  summarise(cx = mean(X), cy = mean(Y), .by = iso2)
+pkg_country <- dep$node_coords |>
+  as_tibble() |>
+  distinct(package, iso2)
+
+country_nodes <- lapply(cutoffs, function(yr) {
+  dep$node_coords |>
+    as_tibble() |>
+    filter(year_of(date) <= yr) |>
+    count(iso2, name = "packages") |>
+    left_join(country_xy, by = "iso2") |>
+    mutate(snapshot = factor(paste("to", yr), paste("to", cutoffs)))
+}) |>
+  bind_rows()
+
+country_edges <- lapply(cutoffs, function(yr) {
+  dep$edge_coords |>
+    as_tibble() |>
+    filter(year_of(date) <= yr) |>
+    left_join(pkg_country, by = c("from" = "package")) |>
+    rename(a = iso2) |>
+    left_join(pkg_country, by = c("to" = "package")) |>
+    rename(b = iso2) |>
+    filter(a != b) |>
+    count(a, b, name = "deps") |>
+    mutate(snapshot = factor(paste("to", yr), paste("to", cutoffs)))
+}) |>
+  bind_rows()
+
+# one node per country per snapshot, so facet_nodes() splits nodes and edges
+# together; the network is projected like any other sf object
+crs <- "+proj=eqearth"
+country_points <- country_nodes |>
+  mutate(name = paste(iso2, snapshot), .before = 1) |>
+  sf::st_as_sf(coords = c("cx", "cy"), crs = 4326)
+country_links <- country_edges |>
+  transmute(
+    from = match(paste(a, snapshot), country_points$name),
+    to = match(paste(b, snapshot), country_points$name),
+    deps
+  )
+country_net <- sfnetwork(country_points, country_links, edges_as_lines = TRUE) |>
+  sf::st_transform(crs)
+
+# world polygons, rebuilt as sf from the stored vertex table
+# (L1 = ring, L2 = polygon, L3 = country)
+world <- dep$world_df |>
+  group_by(L3, L2) |>
+  group_map(\(d, k) sf::st_polygon(lapply(split(d, d$L1), \(r) cbind(r$X, r$Y)))) |>
+  sf::st_sfc(crs = 4326) |>
+  sf::st_transform(crs)
+
+ggraph(country_net, layout = "sf") +
+  geom_sf(data = world, fill = "grey94", colour = "white", linewidth = 0.1) +
+  geom_edge_arc(
+    aes(edge_width = deps),
+    strength = 0.2,
+    colour = "#2c7fb8",
+    edge_alpha = 0.5,
+    lineend = "round"
+  ) +
+  geom_node_sf(aes(size = packages), colour = "grey15") +
+  scale_edge_width(
+    range = c(0.2, 1.8),
+    breaks = c(1, 5, 10),
+    name = "dependencies"
+  ) +
+  scale_size_area(max_size = 6, breaks = c(1, 10, 20), name = "packages") +
+  facet_nodes(~snapshot, ncol = 2) +
+  # crop to the populated latitudes (about 55S to 80N)
+  coord_sf(crs = crs, ylim = c(-6.2e6, 8.2e6), expand = FALSE) +
+  theme_void(base_size = 9) +
+  theme(legend.position = "bottom")
+```
+:::
+::::
 
 ##
 
