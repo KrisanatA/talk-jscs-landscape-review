@@ -23,7 +23,7 @@ R code from the data in `data/`.
    Rscript R/prepare-deps.R
    ```
 
-3. Render the slides (no internet needed, apart from the web font):
+3. Render the slides (no internet needed, apart from the licence badge):
 
    ```sh
    quarto render index.qmd
@@ -38,7 +38,7 @@ R code from the data in `data/`.
 - `data/`: the data, and where it came from (`data/README.md`).
 - `monash.scss`, `styles.css`, `pictures/border.png`: the Monash style and
   title-slide border, from the confirmation presentation; `hook.js`: the
-  slide 2 underline logic.
+  slide 2 circle logic.
 - `_extensions/`: Quarto extensions (letterbox, roughnotation, codewindow,
   qrcode).
 

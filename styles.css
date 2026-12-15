@@ -16,34 +16,12 @@
   font-weight: bold;
   font-size: 40px;
   margin-top: 50px;
-  margin-bottom: 50px;
+  margin-bottom: 20px;
 }
 
 .reveal h2 {
   margin-bottom: 30px;
   color: #006DAE;
-}
-
-.cell .cell-output-stdout pre code {
-  max-height: 561px;
-  overflow: hidden;
-  margin: auto;
-  padding: 15px;
-  border-radius: 16px;
-}
-
-.quarto-figure {
-  margin: auto;
-}
-
-.careful {
-  color: red;
-  font-size: 1.5em;
-}
-
-.reveal .slide .less ul li {
-  margin-top: 1px !important;
-  margin-bottom: 1px !important;
 }
 
 .reveal .slides section.first-slide {
@@ -58,15 +36,8 @@
 
 /* ---- Talk-specific layout ---- */
 
-:root { --talk-red: #EE0220; }
-
 /* red emphasis (Monash red2) */
-.reveal .todo, .reveal .todo p, .reveal .todo code { color: var(--talk-red); }
-
-/* codewindow tweaks */
-.reveal .codewindow { font-size: 0.4em; margin-bottom: 18px; }
-.reveal .codewindow .textarea { padding: 12px 16px; }
-.reveal .small-code pre, .reveal .small-code code { font-size: 0.55em; line-height: 1.25; }
+.reveal .red { color: #EE0220; }
 
 /* slide 2 hook: questions on top, two equal-height windows below */
 .reveal .hook h2 { margin-bottom: 0.3em; }
@@ -108,7 +79,6 @@
 .reveal .sketch-centre { display: flex; justify-content: center; margin-top: 10px; }
 
 /* title slide: co-authors under the presenter, as in the paper's author order */
-.reveal .first-slide .author { margin-bottom: 20px; }
 .reveal .first-slide .coauthors p { font-size: 30px; margin: 8px 0; }
 .reveal .first-slide .coauthors p:last-child { color: #5A5A5A; font-style: italic; }
 

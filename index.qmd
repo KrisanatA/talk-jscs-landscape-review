@@ -19,7 +19,6 @@ execute:
   echo: false
   message: false
   warning: false
-  freeze: auto
 ---
 
 ```{r}
@@ -160,7 +159,7 @@ roadmap(id = "roadmap-start")
 
 ::: {.roadmap}
 ```{r}
-roadmap("Data", "we are here", id = "roadmap-data")
+roadmap("Data", id = "roadmap-data")
 ```
 :::
 
@@ -176,7 +175,7 @@ roadmap("Data", "we are here", id = "roadmap-data")
 
 ## Explore data
 
-4 steps [workflow]{.todo}: store, wrangle, plot, and model
+4 steps [workflow]{.red}: store, wrangle, plot, and model
 
 ::: {.sketch-centre}
 ```{r}
@@ -188,7 +187,7 @@ eda_cycle()
 
 ::: {.roadmap}
 ```{r}
-roadmap("R packages", "next", id = "roadmap-pkgs")
+roadmap("R packages", id = "roadmap-pkgs")
 ```
 :::
 
@@ -422,7 +421,7 @@ ggraph(country_net, layout = "sf") +
 
 ::: {.roadmap}
 ```{r}
-roadmap(c("comparison", "store", "wrangle", "plot", "model"), "next",
+roadmap(c("comparison", "store", "wrangle", "plot", "model"),
         id = "roadmap-comparison")
 ```
 :::
@@ -484,7 +483,7 @@ stage_graph("visualisation") |>
 :::
 ::: {.column width="42%"}
 - igraph and ggplot2 at the centre
-- `r n_bridge` packages ([in red]{.todo}) bridge the two
+- `r n_bridge` packages ([in red]{.red}) bridge the two
 :::
 ::::
 
@@ -510,7 +509,7 @@ plot_depnet(model_graph, node_size = 14, label_size = 2.9)
 
 ::: {.roadmap}
 ```{r}
-roadmap("conclusion", "finally", id = "roadmap-conclusion")
+roadmap("conclusion", id = "roadmap-conclusion")
 ```
 :::
 

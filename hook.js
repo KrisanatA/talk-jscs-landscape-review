@@ -1,6 +1,6 @@
-// Slide 2: keep only the current question's underlines on screen.
+// Slide 2: keep only the current question's circles on screen.
 // Elements with class `mark-reset` (each question)
-// start a new group; an underline shows only while its group is current.
+// start a new group; a circle shows only while its group is current.
 (function () {
   function sync() {
     var slide = Reveal.getCurrentSlide();
