@@ -83,3 +83,7 @@
 }
 .reveal .closing .licence p { margin: 0; font-size: 0.55em; text-align: left; max-width: 760px; }
 .reveal .closing .licence img { margin: 0; }
+
+/* roughnet sketches (roadmap, EDA cycle), centred */
+.reveal .roadmap { display: flex; justify-content: center; margin-top: 70px; }
+.reveal .sketch-centre { display: flex; justify-content: center; margin-top: 10px; }

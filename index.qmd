@@ -123,14 +123,18 @@ print_marked(tg, n = darwin_row, list(
 
 ##
 
-::: {.box .roadmap}
-roughnet roadmap: this talk → Data, R packages, comparison (store, wrangle, plot, model), conclusion
+::: {.roadmap}
+```{r}
+roadmap(id = "roadmap-start")
+```
 :::
 
 ##
 
-::: {.box .roadmap}
-roughnet roadmap: Data highlighted in red, [we are here]{.todo}
+::: {.roadmap}
+```{r}
+roadmap("Data", "we are here", id = "roadmap-data")
+```
 :::
 
 ## Spatio-temporal network
@@ -147,14 +151,18 @@ roughnet roadmap: Data highlighted in red, [we are here]{.todo}
 
 4 steps [workflow]{.todo}: store, wrangle, plot, and model
 
-::: {.box style="width: 70%; min-height: 380px;"}
-roughnet EDA cycle: store → wrangle → plot → model → (back to store)
+::: {.sketch-centre}
+```{r}
+eda_cycle()
+```
 :::
 
 ##
 
-::: {.box .roadmap}
-roughnet roadmap: R packages highlighted in red, [next]{.todo}
+::: {.roadmap}
+```{r}
+roadmap("R packages", "next", id = "roadmap-pkgs")
+```
 :::
 
 ## Finding packages
@@ -270,8 +278,11 @@ ggraph(country_net, layout = "sf") +
 
 ##
 
-::: {.box .roadmap}
-roughnet roadmap: comparison subtree (store, wrangle, plot, model) highlighted in red, [next]{.todo}
+::: {.roadmap}
+```{r}
+roadmap(c("comparison", "store", "wrangle", "plot", "model"), "next",
+        id = "roadmap-comparison")
+```
 :::
 
 ## Storage
@@ -355,8 +366,10 @@ plot_depnet(model_graph, node_size = 14, label_size = 2.9)
 
 ##
 
-::: {.box .roadmap}
-roughnet roadmap: conclusion highlighted in red, [finally]{.todo}
+::: {.roadmap}
+```{r}
+roadmap("conclusion", "finally", id = "roadmap-conclusion")
+```
 :::
 
 ## Summary
