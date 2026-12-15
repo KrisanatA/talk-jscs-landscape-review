@@ -127,9 +127,12 @@ roughnet roadmap: Data highlighted in red, [we are here]{.todo}
 ## Spatio-temporal network
 
 - It asks **who**, **when**, and **where**
+
+::: {.incremental}
 - **Network**: a set of associations between entities. *Who* is connected?
 - **Temporal**: the associations and entities come and go. *When*?
 - **Spatial**: these entities have a location. *Where*?
+:::
 
 ## Explore data
 
