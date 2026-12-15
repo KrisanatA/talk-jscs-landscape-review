@@ -1,0 +1,110 @@
+package,decision,reason,title,version,date
+panelView,exclude,Visualisation,Visualizing Panel Data,1.3.1,2026-05-14
+TransGraph,exclude,Not related,Transfer Graph Learning,1.1.0,2025-11-12
+rdstagger,exclude,Not related,Staggered Regression Discontinuity with Network Interference,0.1.0,2026-05-05
+mcmcabn,exclude,Not related,Flexible Implementation of a Structural MCMC Sampler for DAGs,0.6,2023-09-28
+xmap,exclude,Not related,Transforming Data Between Statistical Classifications,0.1.0,2025-01-31
+LLMAgentR,exclude,Not related,Language Model Agents in R for AI Workflows and Research,0.3.2,2026-02-14
+MLwrap,exclude,Not related,Machine Learning Modelling for Everyone,0.4.0,2026-05-11
+SportMiner,exclude,Not related,Text Mining and Topic Modeling for Sport Science Literature,0.1.0,2026-01-17
+timeordered,exclude,Too specific,Time-Ordered and Time-Aggregated Network Analyses,1.0.3,2025-10-11
+mlr3pipelines,exclude,Not related,Preprocessing Operators and Pipelines for 'mlr3',0.11.0,2026-03-01
+neonOS,exclude,Too specific,Basic Data Wrangling for NEON Observational Data,1.1.0,2024-06-14
+touRnamentofchampions,exclude,Not related,Tournament of Champions Data,0.1.0,2024-05-28
+topChef,exclude,Not related,Top Chef Data,0.2.0,2024-06-21
+MachineShop,exclude,Not related,Machine Learning Models and Tools,3.9.3,2026-06-26
+ITNr,exclude,Too specific,Analysis of the International Trade Network,0.7.0,2023-03-31
+MATES,exclude,Not related,Multi-View Aggregated Two Sample Tests,0.1,2026-01-22
+cassandRa,exclude,Too specific,"Finds Missing Links and Metric Confidence Intervals in
+Ecological Bipartite Networks",0.2.0,2024-06-10
+rsolr,exclude,Not related,R to Solr Interface,0.0.14,2026-05-27
+SemNetCleaner,exclude,Too specific,An Automated Cleaning Tool for Semantic and Linguistic Data,1.3.7,2025-05-08
+netmeta,exclude,Not related,Network Meta-Analysis using Frequentist Methods,3.6.1,2026-06-20
+microeco,exclude,Too specific,Microbial Community Ecology Data Analysis,2.3.0,2026-07-07
+networkscaleup,exclude,Too specific,Network Scale-Up Models for Aggregated Relational Data,0.2.2,2026-06-26
+neo4r,exclude,interesting,A 'Neo4J' Driver,0.1.4,2026-05-12
+SCORPION,exclude,Too specific,"Single Cell Oriented Reconstruction of PANDA Individually
+Optimized Networks",1.3.2,2026-03-10
+WGCNA,exclude,Too specific,Weighted Correlation Network Analysis,1.74,2026-01-30
+BIEN,exclude,Too specific,"Tools for Accessing the Botanical Information and Ecology
+Network Database",1.2.8,2026-04-30
+tracenma,exclude,Not related,"Database for Developing Transitivity Methodology in Network
+Meta-Analysis",0.1.1,2025-01-25
+crossfit,exclude,Too specific,A Graph-Based Cross-Fitting Engine in R,0.1.3,2026-03-04
+R.temis,exclude,Not related,Integrated Text Mining Solution,0.1.4,2025-08-25
+forceR,exclude,Not related,Force Measurement Analyses,1.0.20,2023-03-01
+GHCNr,exclude,Not related,Download Weather Station Data from GHCNd,1.4.7,2026-06-15
+Patterns,exclude,Too specific,"Deciphering Biological Networks with Patterned Heterogeneous
+Measurements",1.7,2025-09-15
+SemanticDistance,exclude,Not related,Compute Semantic Distance Between Text Constituents,0.1.1,2025-09-01
+WeatherSentiment,exclude,Not related,Comprehensive Analysis of Tweet Sentiments and Weather Data,1,2024-08-19
+SCFMonitor,exclude,Not related,"Clear Monitor and Graphing Software Processing Gaussian .log
+File",0.3.5,2024-09-18
+metasnf,exclude,Too specific,Meta Clustering with Similarity Network Fusion,2.3.0,2026-06-19
+DANDELION,exclude,Too specific,"Discovery of Candidate Disease Genes Using Trans-Regulatory
+Effects",0.1.0,2026-05-04
+tidyEmoji,exclude,Not related,"Discover, Count, Categorise, Score, Translate and Relate Emoji
+in Text",0.3.0,2026-08-04
+NumericEnsembles,exclude,Not related,Automatically Runs 18 Individual and 14 Ensembles of Models,1.2,2026-04-29
+rminer,exclude,Not related,Machine Learning Classification and Regression Methods,1.5.0,2025-10-23
+mMARCH.AC,exclude,Not related,Processing of Accelerometry Data with 'GGIR' in mMARCH,3.3.4.3,2026-06-18
+ato,exclude,Not related,Download and Tidy Australian Taxation Office Data,0.1.0,2026-04-28
+tidygraph,include,NA,A Tidy API for Graph Manipulation,1.3.1,2024-01-30
+ribiosGraph,exclude,Too specific,Manipulate and Visualize Graphs in the 'ribios' Software Suite,1.1.0,2026-02-20
+multigraph,exclude,Too specific,Plot and Manipulate Multigraphs,1.0,2026-08-19
+SEMgraph,exclude,SEM,"Network Analysis and Causal Inference Through Structural
+Equation Modeling",1.2.4,2025-12-17
+rviewgraph,exclude,Not wrangling package,Animated Graph Layout Viewer,1.4.2,2023-05-10
+FinNet,exclude,Too specific,Quickly Build and Manipulate Financial Networks,0.2.1,2024-10-31
+graphvec,include,NA,Vectorised Graph Data Structures,0.1.0,2026-09-03
+orbweaver,exclude,Too specific,Fast and Efficient Graph Data Structures,0.18.3,2026-09-02
+manynet,include,NA,"Many Ways to Make, Manipulate, and Modify Myriad Networks",2.3.1,2026-08-28
+cooccure,exclude,Too specific,Co-Occurrence Network Construction and Manipulation,0.4.0,2026-07-22
+sccore,exclude,Too specific,Core Utilities for Single-Cell RNA-Seq,1.0.7,2026-04-06
+rdflib,exclude,Not related,Tools to Manipulate and Query Semantic Data,0.2.9,2024-08-17
+haplotypes,exclude,Not related,"Manipulating DNA Sequences and Estimating Unambiguous Haplotype
+Network with Statistical Parsimony",1.1.3.2,2025-10-06
+blockr.dag,exclude,Too specific,A Directed Acyclic Graph Extension for 'blockr',0.1.5,2026-07-30
+networkR,exclude,Too specific,Network Analysis and Visualization,0.1.5,2025-09-23
+pegas,exclude,Too specific,Population and Evolutionary Genetics Analysis System,1.4,2025-12-08
+cograph,exclude,Visualisation,Analysis and Visualization of Complex Networks,2.4.4,2026-07-10
+FITclust,exclude,Not related,Fair Interpolated Transport for Group-Fair Clustering,1.0.0,2026-08-21
+metacoder,exclude,Not related,"Tools for Parsing, Manipulating, and Graphing Taxonomic
+Abundance Data",0.3.9,2026-04-11
+netmem,exclude,Too specific,Social Network Measures using Matrices,1.0.3,2026-04-16
+bitriad,exclude,Too specific,Triadic Analysis of Affiliation Networks,0.4,2026-06-30
+alepe,exclude,Not related,"Access the Open Data API of the Legislative Assembly of
+Pernambuco",0.1.0,2026-08-20
+Lifertable,exclude,Too specific,Life and Fertility Tables Specially for Insects,1.0.1,2025-11-06
+nat,exclude,Too specific,NeuroAnatomy Toolbox for Analysis of 3D Image Data,1.8.26,2026-08-04
+archeofrag,exclude,Too specific,Spatial Analysis in Archaeology from Refitting Fragments,1.2.4,2026-04-22
+GTFSwizard,exclude,Too specific,"Creating, Exploring, and Manipulating GTFS Files",1.2.1,2026-08-21
+poolfstat,exclude,Not related,"Computing f-Statistics and Building Admixture Graphs Based on
+Allele Count or Pool-Seq Read Count Data",3.1.0,2026-02-23
+ebrahim.gof,exclude,Not related,Goodness-of-Fit and Calibration Tests for Logistic Regression,2.6.0,2026-08-28
+gp3sequences,exclude,Not related,Transparent Analysis of Ordered Categorical Sequences,0.3.0,2026-08-23
+ggsem,exclude,SEM,"Interactive Structural Equation Modeling (SEM) and Multi-Group
+Path Diagrams",1.0.0.1,2026-06-02
+MosaiClusteR,exclude,Too specific,"An Umbrella Framework for Multi-Source and Multi-Omics
+Clustering",0.1.1,2026-08-21
+pcutils,exclude,Not related,Some Useful Functions for Statistics and Visualization,0.2.8,2025-03-27
+dosearch,exclude,Not related,"Causal Effect Identification from Multiple Incomplete Data
+Sources",1.0.12,2025-09-26
+spatstat.geom,exclude,Too specific,Geometrical Functionality of the 'spatstat' Family,3.8.2,2026-07-24
+RcppTskit,exclude,Too specific,'R' Access to the 'tskit C' API,0.2.0,2026-02-27
+stplanr,exclude,Too specific,Sustainable Transport Planning,1.2.3,2025-04-21
+SINT,exclude,Not wrangling package,Simulation and Analysis of Social Influence Network Models,0.1.0,2026-10-08
+dendRoAnalyst,exclude,Not related,A Tool for Processing and Analyzing Dendrometer Data,2.0.0,2026-10-02
+CCNR,exclude,Not related,Classifier Chain Network for Multi-Label Classification,0.2.0,2026-11-04
+rd2dnet,exclude,Not wrangling package,Boundary Discontinuity Designs on Networks,0.1.0,2026-10-28
+CausalLoopAnalytics,exclude,Not related,Data-Driven Causal Loop and Feedback Network Analysis,1.0.0,2026-09-21
+UlavalSSD,exclude,Not related,Quebec Data and Tools for Introductory Data Science,0.3.1,2026-10-02
+soilcnn,exclude,Not related,Convolutional Neural Networks for Digital Soil Mapping,0.1.0,2026-10-21
+lepidoptera,exclude,Not related,"Domain-Agnostic Causal Simulation Engine with Mixed Variable
+Types",0.1.2,2026-10-28
+solvency2,exclude,Not related,Offline Solvency II Calculations and Regulatory Parameters,0.5.1,2026-10-20
+rmoriedata,exclude,Not related,Integrated Datasets for the 'rmorie' Package,0.4.1,2026-10-23
+FAfA,exclude,Not related,Factor Analysis for All,1.4.1,2026-10-01
+countryatlas,exclude,Not related,"Join World Bank Data, Country Codes and Maps on the ISO Spine",4.0.0,2026-11-08
+tidycjk,exclude,Not related,"Tidy Tools for Chinese, Japanese and Korean Text",0.2.0,2026-10-11
+spacc,exclude,Not related,Fast Spatial Species Accumulation Curves,0.11.0,2026-10-11

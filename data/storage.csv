@@ -1,0 +1,331 @@
+package,decision,reason,title,version,date
+network,include,NA,Classes for Relational Data,1.20.0,2026-02-07
+neonstore,exclude,Too specific,NEON Data Store,0.5.1,2024-04-08
+netmap,exclude,Visualisation,Represent Network Objects on a Map,0.1.4,2024-02-26
+networkDynamic,include,NA,Dynamic Extensions for Network Objects,0.12.0,2026-04-09
+netplot,exclude,Visualisation,Beautiful Graph Drawing,0.4.0,2026-07-23
+geonetwork,include,NA,Geographic Networks,0.6.0,2025-07-23
+quak,exclude,Database,Query 'Azure Data Lake Storage Gen2' with 'DuckDB',0.1.0,2026-06-09
+rgraph6,exclude,File type conversion,"Representing Graphs as 'graph6', 'digraph6' or 'sparse6' Strings",2.0.5,2025-04-17
+SeuratObject,exclude,Too specific,Data Structures for Single Cell Data,5.4.0,2026-04-11
+rgph,exclude,Too specific,"Pair Critical Points and Compute Persistent Homology of Reeb
+Graphs",0.1.0,2026-02-24
+SSNbler,exclude,Too specific,Assemble 'SSN' Objects,1.1.1,2025-10-06
+phyloseqGraphTest,exclude,Not a storage package,Graph-Based Permutation Tests for Microbiome Data,0.1.1,2024-02-05
+migraph,exclude,Modelling,Inferential Methods for Multimodal and Other Networks,1.6.8,2026-07-31
+spNetwork,exclude,Analysis tool,Spatial Analysis on Network,0.4.4.7,2025-10-05
+NetworkDistance,exclude,Analysis tool,Distance Measures for Networks,0.3.6,2025-09-22
+roxigraph,exclude,Database,'RDF' and 'SPARQL' for R using 'Oxigraph',0.1.2,2026-05-04
+interplex,exclude,Not on CRAN anymore,Coercion Methods for Simplicial Complex Data Structures,0.1.2,2024-02-20
+dtreg,exclude,Not a storage package,"Interact with Data Type Registries and Create Machine-Readable
+Data",1.1.2,2025-11-24
+redland,exclude,Too specific,RDF Library Bindings in R,1.0.17.19,2025-12-10
+ggnetwork,exclude,Visualisation,Geometries to Plot Networks with 'ggplot2',0.5.14,2025-09-10
+gnn,exclude,Not related,Generative Neural Networks,0.0.5,2025-09-10
+intergraph,include,NA,Coercion Routines for Network Data Objects,2.0.4,2024-02-01
+iGraphMatch,exclude,Analysis tool,Tools for Graph Matching,2.0.5,2024-05-17
+shp2graph,include,NA,"Convert a 'SpatialLinesDataFrame' -Class Object to an
+'igraph'-Class Object",1.0,2024-02-06
+arlclustering,exclude,Modelling,"Exploring Social Network Structures Through Friendship-Driven
+Community Detection with Association Rules Mining",1.0.5,2024-09-11
+HOasso,exclude,Not a storage package,Higher Order Assortativity for Complex Networks,1.0.1,2023-09-07
+graphsim,exclude,Modelling,Simulate Expression Data from 'igraph' Networks,1.0.4,2025-05-12
+orca,exclude,Not a storage package,Computation of Graphlet Orbit Counts in Sparse Graphs,1.1.3,2024-09-20
+readsdr,exclude,Not related,Translate Models from System Dynamics Software into 'R',0.3.0,2024-04-05
+mpaR,exclude,Analysis tool,Main Path Analysis for Citation and Directed Networks,0.5.0,2026-07-23
+tsna,exclude,Analysis tool,Tools for Temporal Social Network Analysis,0.3.6,2025-05-05
+MultiObjMatch,exclude,Not a storage package,Multi-Objective Matching Algorithm,1.0.0,2024-07-04
+FinNet,exclude,Not related,Quickly Build and Manipulate Financial Networks,0.2.1,2024-10-31
+gbutils,exclude,Not a storage package,"Utilities for Simulation, Plots, Quantile Functions and
+Programming",0.5.1,2025-12-18
+vaultr,exclude,Not related,Vault Client for Secrets and Sensitive Data,1.2.0,2023-11-09
+grand,exclude,Not a storage package,Guidelines for Reporting About Network Data,0.9.1,2025-07-23
+FertNet,exclude,Wrangling,Process Data from the Social Networks and Fertility Survey,0.1.2,2024-02-05
+visOmopResults,exclude,Too specific,Graphs and Tables for OMOP Results,1.5.0,2026-05-18
+topcc,exclude,Too specific,Topological Correlation Coefficient,1.2,2026-05-08
+export,exclude,Not related,Streamlined Export of Graphs and Data Tables,0.3.3,2026-06-18
+WayFindR,exclude,Wrangling,Computing Graph Structures on WikiPathways,0.7.0,2026-01-08
+manynet,include,NA,"Many Ways to Make, Manipulate, and Modify Myriad Networks",2.2.3,2026-07-30
+R2HTML,exclude,Not related,HTML Exportation for R Objects,2.3.4,2024-06-16
+persistence,exclude,Not a storage package,Optimal Graph Partition using the Persistence,1.0.0,2026-05-11
+tmap.networks,exclude,Visualisation,Extension to 'tmap' for Creating Network Visualizations,0.2.1,2026-06-15
+networkDynamicData,exclude,Not a storage package,Dynamic (Longitudinal) Network Datasets,0.3.0,2025-04-11
+svgedit,exclude,Not related,"Insert Graphs, Images and Text in SVG Files",1.0.0,2025-12-11
+ndtv,exclude,Visualisation,Network Dynamic Temporal Visualizations,0.13.4,2024-07-04
+EE.Data,exclude,Not a storage package,Objects for Predicting Energy Expenditure,0.1.1,2026-04-01
+RMVL,exclude,Not related,Mappable Vector Library for Handling Large Datasets,1.1.0.3,2026-04-13
+lbugr,exclude,Database,Interface to 'ladybug' Graph Database,0.1.1,2026-07-11
+ig.degree.betweenness,exclude,Analysis tool,"""Node+Edge Betweenness Community Detection Algorithm for
+'igraph' Objects""",0.2.1,2026-06-17
+pins,exclude,Not related,"Pin, Discover, and Share Resources",1.4.2,2026-03-09
+NNMoMo,exclude,Not related,Neural Network Extension to 'StMoMo' for Lee-Carter Modeling,0.1.0,2026-02-20
+poolfstat,exclude,Not related,"Computing f-Statistics and Building Admixture Graphs Based on
+Allele Count or Pool-Seq Read Count Data",3.1.0,2026-02-23
+litReview,exclude,Not related,Summarizing Graphs for Literature Reviews,1.0.0,2026-08-07
+kuzuR,exclude,Database,Interface to 'kuzu' Graph Database,0.2.3,2025-11-26
+adj,include,NA,Lightweight Adjacency Lists,0.1.0,2026-02-20
+pkggraph,exclude,Not related,"Explore the R Package Dependencies on the Comprehensive R
+Archive Network (CRAN) Like Repositories",0.3.1,2026-04-22
+ipgeolocation,exclude,Not related,Client for the 'IPGeolocation.io IP Location API',0.1.0,2026-04-07
+bigKNN,exclude,Too specific,Exact Search and Graph Construction for 'bigmemory' Matrices,0.3.0,2026-04-01
+hood2net,exclude,Not related,Create a Language Network from Neighborhoods of Words,1.0.0,2026-07-17
+RGraphSpace,exclude,Visualisation - seriously considered,A Lightweight Interface Between 'igraph' and 'ggplot2' Graphics,1.5.0,2026-07-23
+icosa,exclude,Not related,"Global Triangular and Penta-Hexagonal Grids Based on Tessellated
+Icosahedra",0.12.0,2025-08-28
+neo2R,exclude,Database,Neo4j to R,3.1.1,2026-08-05
+oaqc,exclude,Not a storage package,Computation of the Orbit-Aware Quad Census,2.0.0,2024-10-07
+sna,exclude,Analysis tool,Tools for Social Network Analysis,2.8,2024-09-08
+dress.graph,exclude,Too specific,DRESS - A Continuous Framework for Structural Graph Refinement,0.8.3,2026-05-05
+DiagrammeR,exclude,Visualisation,Graph/Network Visualization,1.0.12,2026-04-27
+localboot,exclude,Not a storage package,Local Bootstrap Methods for Various Networks,0.9.2,2024-01-10
+Vicus,exclude,Not a storage package,"Exploiting Local Structures to Improve Network-Based Analysis of
+Biological Data",0.99.0,2023-03-23
+mlergm,exclude,Modelling,Multilevel Exponential-Family Random Graph Models,0.8.1,2025-05-22
+BrainNetTest,exclude,Not a storage package,Hypothesis Testing for Populations of Brain Networks,0.2.1,2026-06-05
+crosstalkr,exclude,Analysis tool,"Analysis of Graph-Structured Data with a Focus on
+Protein-Protein Interaction Networks",1.0.5,2024-05-17
+intensitynet,exclude,Analysis tool,Intensity Analysis of Spatial Point Patterns on Complex Networks,1.4.0,2023-04-11
+HGraph,exclude,Not a storage package,Use Graph Structure to Travel,0.1.0,2023-03-22
+GUEST,exclude,Not a storage package,"Graphical Models in Ultrahigh-Dimensional and Error-Prone Data
+via Boosting Algorithm",0.2.0,2024-07-30
+ggm,exclude,Modelling,Graphical Markov Models with Mixed Graphs,2.5.4,2026-08-04
+netseer,exclude,Not a storage package,Graph Prediction from a Graph Time Series,0.1.3,2026-03-23
+orbweaver,exclude,Too specific,Fast and Efficient Graph Data Structures,0.18.2,2025-04-28
+amen,exclude,Not a storage package,"Additive and Multiplicative Effects Models for Networks and
+Relational Data",1.4.5,2024-02-20
+ergm.sign,exclude,Modelling,Exponential-Family Models for Signed Networks,0.1.3,2026-07-20
+GOxploreR,exclude,Too specific,Structural Exploration of the Gene Ontology (GO) Knowledge Base,1.2.8,2025-04-05
+dagHMM,exclude,Modelling,Directed Acyclic Graph HMM with TAN Structured Emissions,0.1.1,2025-07-18
+socialdrift,exclude,Too specific,Temporal Auditing of Social Interaction Networks,0.1.0,2026-04-21
+mlVAR,exclude,Too specific,Multi-Level Vector Autoregression,0.7.3,2026-07-18
+EGAnet,exclude,Not related,"Exploratory Graph Analysis – a Framework for Estimating the
+Number of Dimensions in Multivariate Data using Network
+Psychometrics",2.4.1,2026-04-13
+ILSM,exclude,Not a storage package,"Analyze Interconnection Structure of Tripartite Interaction
+Networks",1.1.0.1,2025-07-30
+NAC,exclude,Not a storage package,Network-Adjusted Covariates for Community Detection,0.1.0,2023-12-04
+DDRTree,exclude,Too specific,Learning Principal Graphs with DDRTree,0.1.6,2026-03-03
+deepregression,exclude,Not a storage package,Fitting Deep Distributional Regression,2.3.2,2025-09-06
+splitGraph,exclude,Too specific,Dataset Dependency Graphs for Leakage-Aware Evaluation,0.3.0,2026-07-03
+panelView,exclude,Visualisation,Visualizing Panel Data,1.3.1,2026-05-14
+NetworkReg,exclude,Modelling,"Generalized Linear Regression Models on Network-Linked Data with
+Statistical Inference",2.0,2024-11-01
+topologyGSA,exclude,Too specific,Gene Set Analysis Exploiting Pathway Topology,1.5.0,2023-09-25
+nevada,exclude,Not a storage package,Network-Valued Data Analysis,0.2.0,2023-09-03
+aniSNA,exclude,Analysis tool,Statistical Network Analysis of Animal Social Networks,1.1.1,2024-03-25
+topologyR,exclude,Analysis tool,Topological Connectivity Analysis for Numeric Data,0.2.0,2026-04-05
+PAGE,exclude,Not a storage package,Predictor-Assisted Graphical Models under Error-in-Variables,0.4.0,2025-08-19
+MoNAn,exclude,Not a storage package,Mobility Network Analysis,1.1.0,2024-09-12
+speakeasyR,exclude,Not a storage package,Fast and Robust Multi-Scale Graph Clustering,0.1.8,2025-09-30
+netmem,exclude,Not a storage package,Social Network Measures using Matrices,1.0.3,2026-04-16
+rivernet,exclude,Too specific,"Read, Analyze and Plot River Networks",1.2.3,2023-08-28
+robin,exclude,Not a storage package,ROBustness in Network,2.0.0,2025-01-22
+networkLite,include,NA,"An Simplified Implementation of the 'network' Package
+Functionality",1.1.0,2025-01-08
+netrics,exclude,Not a storage package,"Many Ways to Measure and Classify Membership for Networks,
+Nodes, and Ties",0.4.0,2026-07-24
+CASCORE,exclude,Not a storage package,Covariate Assisted Spectral Clustering on Ratios of Eigenvectors,0.1.2,2023-07-02
+MSN,exclude,Not a storage package,Multivariate Survival Data with Network Structures,0.1.0,2026-06-04
+NetworkComparisonTest,exclude,Not a storage package,"Statistical Comparison of Two Networks Based on Several
+Invariance Measures",2.2.3,2026-02-18
+pegas,exclude,Too specific,Population and Evolutionary Genetics Analysis System,1.4,2025-12-08
+JANE,exclude,Not a storage package,Just Another Latent Space Network Clustering Algorithm,2.1.0,2025-11-03
+bootnet,exclude,Not a storage package,Bootstrap Methods for Various Network Estimation Routines,1.9.1,2026-07-18
+netknitr,exclude,Visualisation,Knit Network Map for any Dataset,0.2.1,2025-02-19
+musicMCT,exclude,Not related,Analyze the Structure of Musical Scales,0.5.0,2026-06-21
+multiplex,exclude,Too specific,Algebraic Tools for the Analysis of Multiple Social Networks,4.0,2026-07-30
+graphpcor,exclude,Not a storage package,Models for Correlation Matrices Based on Graphs,0.1.25,2026-05-07
+NetworkComparr,exclude,Not a storage package,Statistical Comparison of Networks,0.0.0.9,2023-08-11
+sgsR,exclude,Not related,Structurally Guided Sampling,1.5.0,2025-06-17
+SurvGME,exclude,Not a storage package,"Analysis of Survival Data under Graphical and Measurement Error
+Models",0.1.0,2025-09-14
+rgTest,exclude,Not a storage package,Robust Graph-Based Two-Sample Test,0.1,2023-08-14
+NetGreg,exclude,Not a storage package,Network-Guided Penalized Regression (NetGreg),0.0.4,2026-02-27
+influenceR,exclude,Analysis tool,"Software Tools to Quantify Structural Importance of Nodes in a
+Network",0.1.5,2023-05-18
+bio3d,exclude,Too specific,Biological Structure Analysis,2.4.5,2024-10-29
+stCEG,exclude,Not related,Fully Customizable Chain Event Graphs over Spatial Areas,0.1.0,2025-07-07
+emln,exclude,Too specific,"Organize, Handle, and Explore Ecological Multilayer Networks",1.2.0,2026-05-13
+zenplots,exclude,Not related,Zigzag Expanded Navigation Plots,1.0.7,2025-09-09
+econullnetr,exclude,Not a storage package,Null Model Analysis for Ecological Networks,0.2.2,2025-09-25
+TransGraph,exclude,Not related,Transfer Graph Learning,1.1.0,2025-11-12
+EcoNetGen,exclude,Not a storage package,Simulate and Sample from Ecological Interaction Networks,0.2.4,2023-08-27
+imaginarycss,exclude,Not related,Tools for Studying Imaginary Cognitive Social Structure,0.1.0,2026-03-04
+graphlayouts,exclude,Wrangling,Additional Layout Algorithms for Network Visualizations,1.2.5,2026-07-22
+signnet,exclude,Not a storage package,Methods to Analyse Signed Networks,1.0.6,2025-11-06
+SVARtca,exclude,Not related,Transmission Channel Analysis in Structural VAR Models,1.0.2,2026-04-08
+TUvalues,exclude,Not related,"Tools for Calculating Allocations in Game Theory using Exact and
+Approximated Methods",1.1.1,2026-02-09
+bitriad,exclude,Too specific,Triadic Analysis of Affiliation Networks,0.4,2026-06-30
+dendroNetwork,exclude,Too specific,"Create Networks of Dendrochronological Series using Pairwise
+Similarity",0.5.5,2025-07-25
+nos,exclude,Not a storage package,Compute Node Overlap and Segregation in Ecological Networks,2.0.0,2024-03-22
+diffudist,exclude,Not a storage package,Diffusion Distance for Complex Networks,1.0.1,2023-02-27
+lame,exclude,Modelling,"Longitudinal Additive and Multiplicative Effects Models for
+Networks",1.3.4,2026-08-04
+cgvR,exclude,Not related,Interactive 3D Visualization of Large Cayley Graphs via Vulkan,0.1.2,2026-05-11
+trackdem,exclude,Not related,Particle Tracking and Demography,0.7.2,2024-05-08
+rENA,exclude,Not a storage package,Epistemic Network Analysis,0.3.1,2026-02-11
+archeofrag,exclude,Not a storage package,Spatial Analysis in Archaeology from Refitting Fragments,1.2.4,2026-04-22
+chevron,exclude,Not related,Standard TLGs for Clinical Trials Reporting,0.2.13,2026-07-17
+GNAR,exclude,Modelling,Methods for Fitting Network Time Series Models,1.1.4,2024-10-02
+rib,exclude,Not related,An Implementation of 'Interactive Brokers' API,0.30.4,2026-02-07
+rgml0,exclude,Not a storage package,Random Graphical Model Estimation under L0 Penalty,0.0.1,2026-04-28
+pald,exclude,Not a storage package,Partitioned Local Depth for Community Structure in Data,0.0.5,2025-05-30
+dataone,exclude,Not a storage package,R Interface to the 'DataONE' REST API,2.3.0,2025-12-10
+libipldr,exclude,Too specific,R Bindings to the 'Rust' 'IPLD' Library,0.1.1,2026-05-27
+cencrne,exclude,Not a storage package,"Consistent Estimation of the Number of Communities via
+Regularized Network Embedding",1.0.0,2023-01-09
+blockmodeling,exclude,Not a storage package,Generalized and Classical Blockmodeling of Valued Networks,1.1.8,2025-07-25
+AnanseSeurat,exclude,Too specific,Construct ANANSE GRN-Analysis Seurat,1.2.0,2023-11-11
+mantar,exclude,Wrangling,Missingness Alleviation for Network Analysis,0.3.1,2026-07-08
+Imneuron,exclude,Not related,AI Powered Neural Network Solutions for Regression Tasks,0.1.0,2024-06-20
+chessboard,exclude,Too specific,Create Network Connections Based on Chess Moves,0.1,2023-10-14
+evclust,exclude,Not related,Evidential Clustering,2.0.3,2023-11-09
+rdstagger,exclude,Not related,Staggered Regression Discontinuity with Network Interference,0.1.0,2026-05-05
+mcmcabn,exclude,Not a storage package,Flexible Implementation of a Structural MCMC Sampler for DAGs,0.6,2023-09-28
+GGally,exclude,Visualisation,Extension to 'ggplot2',2.4.0,2025-08-23
+scanCP,exclude,Not related,"Deep Learning–Based Changepoint Detection with Local Neural
+Models",0.1.0,2026-05-30
+remify,exclude,Too specific,Processing and Transforming Relational Event History Data,4.1.0,2026-07-13
+influential,exclude,Not a storage package,Identification and Classification of the Most Influential Nodes,2.3.1,2026-05-28
+fusedMGM,exclude,Not a storage package,Implementation of Fused MGM to Infer 2-Class Networks,0.1.2,2024-10-17
+skimr,exclude,Not related,Compact and Flexible Summaries of Data,2.2.2,2026-01-10
+ivreg,exclude,Not related,"Instrumental-Variables Regression by '2SLS', '2SM', or '2SMM',
+with Diagnostics",0.6.8,2026-07-10
+hydroMOPSO,exclude,Not related,Multi-Objective Optimisation with Focus on Environmental Models,0.1.14,2025-06-18
+soilVAE,exclude,Not a storage package,Supervised Variational Autoencoder Regression via 'reticulate',0.1.9,2026-03-17
+arcgisrouting,exclude,Wrangling,Access the ArcGIS Routing and Network Analysis Services,1.0.0,2026-07-07
+netmediate,exclude,Too specific,Micro-Macro Analysis for Social Networks,1.1.1,2026-01-27
+momst,exclude,Not related,"Multi-Objective Minimum Spanning Tree via NSGA-II with Local
+Search",0.1.1,2026-06-22
+mrbin,exclude,Too specific,Metabolomics Data Analysis Functions,1.9.5,2026-02-27
+GMDHreg,exclude,Not a storage package,Regression using GMDH Algorithms,0.2.3,2024-01-23
+AriGaMyANNSVR,exclude,Not related,Hybrid ARIMA-GARCH and Two Specially Designed ML-Based Models,0.1.0,2023-04-13
+spatstat.linnet,exclude,Not related,Linear Networks Functionality of the 'spatstat' Family,3.5.3,2026-07-30
+RcppTskit,exclude,Too specific,'R' Access to the 'tskit C' API,0.2.0,2026-02-27
+gfpop,exclude,Not related,Graph-Constrained Functional Pruning Optimal Partitioning,1.1.1,2023-03-27
+IVPP,exclude,Not related,Invariance Partial Pruning Test,1.1.2,2026-02-28
+JGL,exclude,Not a storage package,"Performs the Joint Graphical Lasso for Sparse Inverse Covariance
+Estimation on Multiple Classes",2.3.2,2023-12-19
+plnr,exclude,Not related,A Framework for Planning and Executing Analyses,2025.11.22,2025-11-22
+ebvcube,exclude,Not related,Working with netCDF for Essential Biodiversity Variables,0.5.3,2026-05-30
+OmopStudyBuilder,exclude,Not related,Build Reproducible Network Studies for OMOP Common Data Model,0.1.1,2026-05-11
+xmap,exclude,Not related,Transforming Data Between Statistical Classifications,0.1.0,2025-01-31
+tablesgg,exclude,Not related,"Presentation-Quality Tables, Displayed Using 'ggplot2'",0.9.1,2024-01-27
+MassWateR,exclude,Not related,Quality Control and Analysis of Massachusetts Water Quality Data,2.2.1,2026-02-09
+dream,exclude,Not a storage package,Dynamic Relational Event Analysis and Modeling,2.1.5,2026-07-18
+gglyph,exclude,Visualisation,Network-Style Visualization of Directed Pairwise Relationships,0.2.0,2025-09-24
+SiFINeT,exclude,Too specific,Single Cell Feature Identification with Network Topology,1.13,2025-01-16
+text2map,exclude,Not related,"R Tools for Text Matrices, Embeddings, and Networks",0.2.3,2026-02-11
+geneset,exclude,Not related,Get Gene Sets for Gene Enrichment Analysis,0.2.8,2026-07-27
+ccar3,exclude,Not related,Canonical Correlation Analysis via Reduced Rank Regression,0.1.2,2026-06-13
+shapviz,exclude,Not related,SHAP Visualizations,0.10.3,2025-10-13
+broom,exclude,Not related,Convert Statistical Objects into Tidy Tibbles,1.0.13,2026-05-14
+DNetFinder,exclude,Not related,"Estimating Differential Networks under Semiparametric Gaussian
+Graphical Models",1.1,2023-03-03
+junco,exclude,Not related,Create Common Tables and Listings Used in Clinical Trials,0.1.6,2026-05-10
+fabisearch,exclude,Not a storage package,Change Point Detection in High-Dimensional Time Series Networks,0.0.4.5,2023-01-12
+funviewR,exclude,Not related,Visualize Function Call Dependencies in R Source Code,0.1.1,2025-12-04
+grasps,exclude,Not related,Groupwise Regularized Adaptive Sparse Precision Solution,0.1.1,2026-05-02
+checktor,exclude,Not related,Extra CRAN Submission Checks,0.1.0,2026-07-02
+a11yShiny,exclude,Not related,Accessibility Enhancements to Popular R Shiny Functions,0.1.4,2026-05-27
+NetSurvProx,exclude,Not a storage package,"'NetSurvProx': Network-Based Survival Analysis via Proximal
+Methods",1.0.0,2026-06-09
+earthdatalogin,exclude,Not related,NASA 'EarthData' Access Utilities,0.0.5,2026-06-19
+RMTL,exclude,Not related,Regularized Multi-Task Learning,1.0.0,2026-02-21
+FAIRmaterials,exclude,Not related,Ontology Tools with Data FAIRification in Development,0.4.2.1,2024-06-27
+gtexture,exclude,Not related,"Generalized Application of Co-Occurrence Matrices and Haralick
+Texture",1.0.1,2025-09-02
+hightR,exclude,Not related,HIGHT Algorithm,0.3.0,2023-05-16
+lightsf,exclude,Not related,A Curated Collection of Georeferenced and Spatial Datasets,0.1.0,2025-10-19
+deaviz,exclude,Not related,Visualization of Data Envelopment Analysis Problems,0.1.0,2026-07-02
+inldata,exclude,Not related,Collection of Datasets for the USGS-INL Monitoring Networks,1.2.7,2024-09-12
+softwareRisk,exclude,Not a storage package,"Computation of Node and Path-Level Risk Scores in Scientific
+Models",0.3.0,2026-07-16
+epimdr2,exclude,Not related,"Functions and Data for ""Epidemics: Models and Data in R (2nd
+Edition)""",1.1.1,2026-03-31
+datasauRus,exclude,Not related,Datasets from the Datasaurus Dozen,0.1.9,2025-01-23
+scopusflow,exclude,Not related,"A Reproducible Workflow Layer for 'Scopus' Bibliographic
+Searches",0.1.0,2026-06-20
+DDESONN,exclude,Not related,"A Deep Dynamic Experimental Self-Organizing Neural Network
+Framework",7.1.11,2026-03-11
+L0ggm,exclude,Not related,Smooth L0 Penalty Approximations for Gaussian Graphical Models,0.1.1,2026-07-06
+LLMAgentR,exclude,Not related,Language Model Agents in R for AI Workflows and Research,0.3.2,2026-02-14
+putior,exclude,Not related,"""Register In- and Outputs for Workflow Visualization""",0.1.0,2025-06-19
+LSTMfactors,exclude,Not related,"Determining the Number of Factors in Exploratory Factor Analysis
+by LSTM",1.0.0,2025-07-07
+edr4r,exclude,Not related,Client for OGC API - Environmental Data Retrieval (EDR),0.1.1,2026-07-10
+EconGeo,exclude,Not related,"Computing Key Indicators of the Spatial Distribution of Economic
+Activities",2.1,2026-07-02
+MLwrap,exclude,Not related,Machine Learning Modelling for Everyone,0.4.0,2026-05-11
+weatherOz,exclude,Not related,An API Client for Australian Weather and Climate Data Resources,3.0.0,2026-04-08
+gif,exclude,Not related,Graphical Independence Filtering,0.1.1,2024-01-12
+ssw,exclude,Not related,"Striped Smith-Waterman Algorithm for Sequence Alignment using
+SIMD",0.2.1,2024-09-18
+pmd,exclude,Not related,"Paired Mass Distance Analysis for GC/LC-MS Based Non-Targeted
+Analysis and Reactomics Analysis",0.2.7,2025-01-15
+SportMiner,exclude,Not related,Text Mining and Topic Modeling for Sport Science Literature,0.1.0,2026-01-17
+spatstat.geom,exclude,Not related,Geometrical Functionality of the 'spatstat' Family,3.8.2,2026-07-24
+movecost,exclude,Not related,"Calculation of Slope-Dependant Accumulated Cost Surface,
+Least-Cost Paths, Least-Cost Corridors, Least-Cost Networks
+Related to Human Movement Across the Landscape",3.0.0,2026-06-15
+sjSDM,exclude,Not related,Scalable Joint Species Distribution Modeling,1.0.7,2025-09-17
+treeDbalance,exclude,Not a storage package,Computation of 3D Tree Imbalance,1.2.1,2026-07-30
+xiacf,exclude,Not related,Nonlinear Dependence and Lead-Lag Analysis via Chatterjee's Xi,0.6.2,2026-06-02
+rollupTree,exclude,Not a storage package,Perform Recursive Computations,0.4.1,2026-02-10
+topolow,exclude,Not related,Force-Directed Euclidean Embedding of Dissimilarity Data,2.0.1,2025-08-30
+aster2,exclude,Not related,Aster Models,0.3.2,2024-09-17
+fscontext,exclude,Not related,File System Contextualisation and Record Set Reconstruction,0.2.1,2026-07-31
+birddog,exclude,Not related,"Sniffing Emergence and Trajectories in Academic Papers and
+Patents",1.0.4,2026-04-04
+viewscape,exclude,Not related,Viewscape Analysis,3.0.0,2026-06-27
+geohabnet,exclude,Not a storage package,Geographical Risk Analysis Based on Habitat Connectivity,2.3,2026-05-26
+metafor,exclude,Not a storage package,Meta-Analysis Package for R,5.0.1,2026-04-26
+biocharkit,exclude,Not related,Biochar Characterisation and Adsorption Data Analysis,0.3.0,2026-07-21
+spatstat,exclude,Not related,"Spatial Point Pattern Analysis, Model-Fitting, Simulation, Tests",3.6.2,2026-07-31
+algaeClassify,exclude,Database,"Tools to Query the 'Algaebase' Online Database, Standardize
+Phytoplankton Taxonomic Data, and Perform Functional Group
+Classifications",2.0.6,2026-05-11
+ggbipart,exclude,Visualisation,Plots for Bipartite Networks in R,0.1.3,2026-09-17
+networkformat,include,NA,Convert R Objects to Network Edgelists and Nodelists,0.1.2,2026-10-16
+graphvec,include,NA,Vectorised Graph Data Structures,0.1.0,2026-09-03
+gRaphiaExtra,exclude,Too specific,An R Package for Integrating 'Seurat' Objects into 'gRaphia',0.26.9,2026-09-18
+Dynet,include,NA,Tidy Temporal Network Analysis,0.5.1,2026-10-07
+AIGENIE,exclude,Not related,"Automatic Item Generation and Validation via Network-Integrated
+Evaluation",2.1.2,2026-09-08
+sezgi,exclude,Not related,Metaheuristic Optimization with a 'Rust' Core,0.1.1,2026-09-15
+mechgraph,exclude,Too specific,Mechanism Evidence Graph Data Model,0.0.1,2026-09-21
+eyeprocess,exclude,Not related,"Harmonize Eye-Tracking, Pupillometry, Biometrics, and
+Psychometric Process Data",0.12.1,2026-10-22
+cusna,exclude,Modelling,Native Simulation and Estimation of Network Models,0.1.1,2026-10-29
+rtemis.draw,exclude,Visualisation,"Schema-Driven Interactive Charts, Networks, Maps, and Diagrams",0.5.4,2026-11-03
+SeqNet,exclude,Too specific,Generate RNA-Seq Data from Gene-Gene Association Networks,1.1.4,2026-10-10
+validann,exclude,Not related,Validation Tools for Artificial Neural Networks,1.3,2026-08-19
+simulab,exclude,Not related,"Simulates a Wide Variety of Data Shapes, Sizes and Distributions",0.4.10,2026-10-15
+dasklyr,exclude,Not related,R Interface to 'Dask',0.1.1,2026-10-15
+nnR,exclude,Not related,Neural Networks Made Algebraic,0.2.0,2026-09-17
+zucbor,exclude,Not related,Deterministic and Secure CBOR Encoding and Decoding,0.1.0,2026-10-21
+normanR,exclude,Not related,Client for the 'Norman Network Database System' REST API,1.8.79,2026-09-12
+geosmooth,exclude,Modelling,Geometric Smoothing and Conditional Expectation Methods,0.1.0,2026-09-12
+normalblockr,exclude,Modelling,Gaussian Graphical Models with Latent Clustering Structure,0.3.0,2026-09-11
+regstat,exclude,Not related,An Exact Test for a Change in Covariance (Dependence) Structure,0.1.0,2026-09-24
+socketR,exclude,Not related,POSIX Socket Programming for R,1.0.5,2026-09-15
+AdaptiveGlasso,exclude,Modelling,Adaptive Graphical Lasso for Sparse Network Estimation,1.0.0,2026-10-24
+Proximum,exclude,Not related,Statistical Analysis of Ensemble Proximity Matrices,1.1.0,2026-09-17
+matSPACE,exclude,Not related,Sparse Partial Correlation Estimation for Matrix-Variate Data,0.2.1,2026-09-14
+CCNR,exclude,Not related,Classifier Chain Network for Multi-Label Classification,0.2.0,2026-11-04
+citydistR,exclude,Modelling,City-Adaptive Distance Modelling Utilities,0.1.0,2026-10-07
+scalednap,exclude,Modelling,Community Detection by Scaled Null-Adjusted Persistence,1.0.0,2026-09-02
+NeuralSTATIS,exclude,Not related,"Neural Network Enhanced STATIS Methodology for Three-Way Data
+Analysis",0.1.0,2026-09-12
+surveyframe,exclude,Not related,Survey Instrument Workflows,0.4.2,2026-09-25
+spconform,exclude,Not a storage package,"Conformal Prediction for Spatially and Spatio-Temporally
+Dependent Data",0.1.2,2026-10-19
+vcdExtra,exclude,Not related,'vcd' Extensions and Additions,0.9.8,2026-08-21
+abstractExtractR,exclude,Not related,Retrieve and Audit Scholarly Metadata from Multiple Sources,0.3.0,2026-11-08
+statfidelity,exclude,Not related,Audit Statistical Fidelity of AI-Mediated Official Statistics,0.1.0,2026-09-03
+bioclients,exclude,Not a storage package,Clients for Biological Database Web Services,0.1.1,2026-09-15
+mfrmr,exclude,Not related,Estimation and Diagnostics for Many-Facet Measurement Models,0.2.4,2026-10-30
+xaiHydro,exclude,Not related,Explainable AI Tools for Hydro-Climate Modelling,0.1.0,2026-09-24
+AI4OfficialStats,exclude,Not related,Audit Statistical Fidelity of AI-Mediated Official Statistics,0.2.0,2026-09-24

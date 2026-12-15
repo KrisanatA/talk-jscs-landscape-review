@@ -1,0 +1,126 @@
+package,decision,reason,title,version,date
+ergmito,include,NA,Exponential Random Graph Models for Small Networks,0.3.2,2025-12-19
+lolog,include,NA,Latent Order Logistic Graph Models,1.3.2,2025-09-03
+dnr,include,NA,"Simulate Dynamic Networks using Exponential Random Graph Models
+(ERGM) Family",0.3.6,2026-03-10
+VineCopula,exclude,Not related,Statistical Inference of Vine Copulas,2.6.1,2025-03-24
+cusna,exclude,Model fitting accelerator,"Native GPU-Accelerated Simulation and Estimation of Network
+Models",0.1.0,2026-07-15
+defm,exclude,Not related,Estimation and Simulation of Multi-Binary Response Models,0.2.1.0,2026-02-13
+graphsim,exclude,Too specific,Simulate Expression Data from 'igraph' Networks,1.0.4,2025-05-12
+redeem,include,NA,Relational Event and Durational Event Models,1.0.0,2026-06-22
+RSiena,include,NA,Siena - Simulation Investigation for Empirical Network Analysis,1.6.6,2026-04-20
+smallstuff,exclude,Not related,Dr. Small's Functions,1.0.6,2026-03-10
+localboot,include,NA,Local Bootstrap Methods for Various Networks,0.9.2,2024-01-10
+statGraph,include,NA,Statistical Methods for Graphs,1.0.6,2024-09-01
+EpiModel,exclude,Too specific,Mathematical Modeling of Infectious Disease Dynamics,2.6.1,2026-05-13
+GRANDpriv,include,NA,Graph Release with Assured Node Differential Privacy,0.1.3,2025-08-22
+latentnet,include,NA,Latent Position and Cluster Models for Statistical Networks,2.12.0,2025-09-11
+timeordered,exclude,Not modelling,Time-Ordered and Time-Aggregated Network Analyses,1.0.3,2025-10-11
+lava,exclude,NA,Latent Variable Models,1.9.2,2026-06-30
+CDSim,exclude,Not related,Simulating Climate Data for Research and Modelling,0.1.2,2026-04-22
+MinTriadic,exclude,Too specific,"Extension to the 'Lolog' Package for 'Triadic' Network
+Statistics",1.0.0,2025-06-23
+NetworkReg,include,NA,"Generalized Linear Regression Models on Network-Linked Data with
+Statistical Inference",2.0,2024-11-01
+psych,exclude,Too specific,"Procedures for Psychological, Psychometric, and Personality
+Research",2.6.5,2026-05-15
+PNAR,include,NA,Poisson Network Autoregressive Models,1.8,2026-03-27
+netdiffuseR,include,NA,Analysis of Diffusion and Contagion Processes on Networks,1.25.0,2026-04-10
+SOHPIE,exclude,Too specific,Statistical Approach via Pseudo-Value Information and Estimation,1.0.6,2023-10-23
+haplotypes,exclude,Too specific,"Manipulating DNA Sequences and Estimating Unambiguous Haplotype
+Network with Statistical Parsimony",1.1.3.2,2025-10-06
+cassandRa,exclude,Too specific,"Finds Missing Links and Metric Confidence Intervals in
+Ecological Bipartite Networks",0.2.0,2024-06-10
+goldfish,include,NA,Statistical Network Models for Dynamic Network Data,1.6.12,2025-04-13
+dream,include,NA,Dynamic Relational Event Analysis and Modeling,2.1.5,2026-07-18
+mnet,exclude,Not related,"Modeling Group Differences and Moderation Effects in Statistical
+Network Models",0.1.4,2025-02-13
+dnn,exclude,Not related,Deep Neural Network Tools for Probability and Statistic Models,0.0.7,2025-08-21
+nevada,exclude,Removed from CRAN,Network-Valued Data Analysis,0.2.0,2023-09-03
+powerly,exclude,Too specific,Sample Size Analysis for Psychological Networks and More,1.10.0,2025-09-01
+datasauRus,exclude,Not related,Datasets from the Datasaurus Dozen,0.1.9,2025-01-23
+NetworkComparisonTest,exclude,Permutation test,"Statistical Comparison of Two Networks Based on Several
+Invariance Measures",2.2.3,2026-02-18
+remify,exclude,Not related,Processing and Transforming Relational Event History Data,4.1.0,2026-07-13
+RDS,exclude,Not related,Respondent-Driven Sampling,0.9.10,2024-09-06
+rinet,exclude,Not related,"Clinical Reference Interval Estimation with Reference Interval
+Network (RINet)",0.1.1,2026-02-23
+MachineShop,exclude,Not related,Machine Learning Models and Tools,3.9.3,2026-06-26
+ExprNet,exclude,Not related,"Characterizing Differential Expression of Selected Edges on a
+Network",1.0.0,2023-08-15
+netSEM,exclude,Not related,Network Structural Equation Modeling,0.7.0,2026-02-24
+MoNAn,include,NA,Mobility Network Analysis,1.1.0,2024-09-12
+SSN2,include,NA,Spatial Modeling on Stream Networks,0.4.0,2025-10-21
+SSN,exclude,NA,Spatial Modeling on Stream Networks,1.1.17,2023-02-27
+spatstat,exclude,Not related,"Spatial Point Pattern Analysis, Model-Fitting, Simulation, Tests",3.6.2,2026-07-31
+PAFit,include,NA,Generative Mechanism Estimation in Temporal Complex Networks,1.2.11,2025-09-07
+spatstat.model,exclude,Not related,"Parametric Statistical Modelling and Inference for the
+'spatstat' Family",3.7.2,2026-07-28
+geospt,exclude,Not related,"Geostatistical Analysis and Design of Optimal Spatial Sampling
+Networks",1.0.6,2025-06-21
+quanteda.textplots,exclude,Not related,Plots for the Quantitative Analysis of Textual Data,0.96.1,2025-11-11
+spnn,exclude,Not related,Scale Invariant Probabilistic Neural Networks,1.3.0,2025-10-20
+inphr,exclude,Too specific,Statistical Inference for Persistence Homology Data,0.0.1,2025-09-01
+NMAoutlier,exclude,Not related,Detecting Outliers in Network Meta-Analysis,0.2.1,2025-10-02
+latenetwork,exclude,Too specific,Inference on LATEs under Network Interference of Unknown Form,1.0.1,2023-08-08
+EnrichDO,exclude,Not related,a Global Weighted Model for Disease Ontology Enrichment Analysis,0.1.1,2024-09-19
+tna,include,NA,Transition Network Analysis (TNA),1.2.3,2026-04-26
+stopp,exclude,Not related,"Spatio-Temporal Point Pattern Methods, Model Fitting,
+Diagnostics, Simulation, Local Tests",1.0.0,2025-07-08
+spatstat.explore,exclude,Not related,Exploratory Data Analysis for the 'spatstat' Family,3.8.2,2026-07-27
+barry,exclude,Not related,Your Go-to Motif Accountant,0.2.2,2026-07-22
+surveillance,exclude,Not related,"Temporal and Spatio-Temporal Modeling and Monitoring of Epidemic
+Phenomena",1.26.1,2026-07-30
+cg,exclude,Not related,"Compare Groups, Analytically and Graphically",1.0.4,2025-04-13
+ggsem,exclude,Not related,"Interactive Structural Equation Modeling (SEM) and Multi-Group
+Path Diagrams",1.0.0.1,2026-06-02
+Buddle,exclude,Not related,"A Deep Learning for Statistical Classification and Regression
+Analysis with Random Effects",2.0.2,2025-12-19
+BiVariAn,exclude,Too specific,Bivariate Automatic Analysis,1.0.3,2026-01-27
+EDOIF,exclude,Not related,Empirical Distribution Ordering Inference Framework (EDOIF),0.1.4,2025-04-28
+broom,exclude,Not related,Convert Statistical Objects into Tidy Tibbles,1.0.13,2026-05-14
+SSNbler,exclude,Prepares data for SSN2,Assemble 'SSN' Objects,1.1.1,2025-10-06
+innsight,exclude,Not related,Get the Insights of Your Neural Network,0.3.2,2025-03-30
+MLwrap,exclude,Not related,Machine Learning Modelling for Everyone,0.4.0,2026-05-11
+FunChisq,exclude,Not related,Model-Free Functional Chi-Squared and Exact Tests,2.5.4,2024-05-10
+ExpAnalysis3d,exclude,Not related,"Pacote Para Analise De Experimentos Com Graficos De Superficie
+Resposta",0.1.3,2025-12-15
+OenoKPM,exclude,Not related,"Modeling the Kinetics of Carbon Dioxide Production in Alcoholic
+Fermentation",2.4.1,2024-04-08
+BiCausality,exclude,Too specific,Binary Causality Inference Framework,0.1.4,2023-11-28
+acR,exclude,Not related,"Content Analysis in R: Integrated Qualitative (LLMs) and
+Quantitative Pipeline",0.3.2,2026-08-07
+Saylac,exclude,Not related,"Spatial Analysis of Yearly, Longitudinal, and Areal Change",0.1.3,2026-07-16
+FedData,exclude,Not related,"Download Geospatial Data Available from Several Federated Data
+Sources",4.3.0,2025-04-12
+ICompELM,exclude,Not related,Independent Component Analysis Based Extreme Learning Machine,0.1.0,2024-06-10
+roroph,exclude,Not related,"Philippine Roll-on/Roll-Off (RoRo) Connectivity and Transport
+Data",0.1.1,2026-04-16
+ato,exclude,Not related,Download and Tidy Australian Taxation Office Data,0.1.0,2026-04-28
+knfi,exclude,Not related,Analysis of Korean National Forest Inventory Database,1.0.2,2026-01-22
+geohabnet,exclude,Wrangling,Geographical Risk Analysis Based on Habitat Connectivity,2.3,2026-05-26
+tabulergm,exclude,Not related,"Publication-Ready Tables and Summaries for Exponential-Family
+Random Graph Models",0.2.0,2026-10-07
+netOP,exclude,Too specific,"Network Data Operations and Overlapping Partitions Based Methods
+for Large Networks",0.1.2,2026-09-27
+simulab,exclude,Simulation,"Simulates a Wide Variety of Data Shapes, Sizes and Distributions",0.4.10,2026-10-15
+umg,exclude,Too specific,Unified Model Graphs for Statistical Models in Psychology,0.6.1,2026-10-22
+amorem,include,NA,Augmented Modelling of Relational Events,1.2.0,2026-10-18
+vennDiagramLab,exclude,Not related,Headless Venn Diagram Analysis and Rendering,2.9.0,2026-10-06
+statfidelity,exclude,Not related,Audit Statistical Fidelity of AI-Mediated Official Statistics,0.1.0,2026-09-03
+Proximum,exclude,Not related,Statistical Analysis of Ensemble Proximity Matrices,1.1.0,2026-09-17
+vayr,exclude,Not related,Extensions for 'ggplot2' to Visualize as You Randomize,1.1.0,2026-08-21
+aanova,exclude,Not related,Robust Ecological and Fisheries Data Analysis and Visualization,1.0.1,2026-09-10
+AI4OfficialStats,exclude,Not related,Audit Statistical Fidelity of AI-Mediated Official Statistics,0.2.0,2026-09-24
+FCtools,exclude,Too specific,Functional Connectivity Tools,2.3.1,2026-09-15
+ARInfoLSTM,exclude,Not related,ARIMA-Informed LSTM for Time Series Forecasting,0.1.0,2026-09-16
+smoothSurv,exclude,Not related,Survival Regression with Smoothed Error Distribution,2.7,2026-09-17
+LMDT,exclude,Not related,Local Manifold Dispersion Test for Heteroskedasticity,0.1.0,2026-10-24
+ggnext,exclude,Not related,A Next-Generation Grammar of Graphics,0.1.0,2026-08-26
+vcdExtra,exclude,Not related,'vcd' Extensions and Additions,0.9.8,2026-08-21
+aquats,exclude,Too specific,Robust Ecological and Fisheries Data Analysis and Visualization,1.2.2,2026-10-21
+tidyEmoji,exclude,Not related,"Discover, Count, Categorise, Score, Translate and Relate Emoji
+in Text",0.6.0,2026-11-05
+FAfA,exclude,Not related,Factor Analysis for All,1.4.1,2026-10-01
+dendRoAnalyst,exclude,Not related,A Tool for Processing and Analyzing Dendrometer Data,2.0.0,2026-10-02

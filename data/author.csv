@@ -1,0 +1,10 @@
+package,process
+sfnetworks,storage
+tidygraph,storage
+sfnetworks,wrangling
+ggplot2,visualisation
+sfnetworks,visualisation
+Dynet,wrangling
+networkLite,wrangling
+adj,wrangling
+shp2graph,wrangling
