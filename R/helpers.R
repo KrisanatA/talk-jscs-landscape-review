@@ -109,22 +109,20 @@ plot_depnet <- function(g, highlight = NULL, coords = NULL, node_size = 17,
     ggplot2::theme(legend.position = "bottom")
 }
 
-# ---- Hand-drawn talk graphics with roughnet (roadmap, EDA cycle) -------------
+# ---- Hand-drawn talk graphics with roughnet (roadmap) ------------------------
 
 sketch_blue <- "#006DAE"   # Monash blue
 sketch_red <- "#EE0220"    # Monash red2
 
 # Draw a small graph with roughnet. `nodes` has name, x, y (y pointing down;
 # roughnet rescales both to fill the canvas), pos (label side) and red
-# (TRUE/FALSE); `edges` has from, to. `arrows` adds arrowheads, which roughnet
-# cannot draw.
-rough_sketch <- function(nodes, edges, id, arrows = FALSE,
-                         width = 1100, height = 540, size = 22) {
+# (TRUE/FALSE); `edges` has from, to.
+rough_sketch <- function(nodes, edges, id, width = 1100, height = 540) {
   g <- igraph::graph_from_data_frame(edges, vertices = nodes)
   # an edge is red when it leads into a red node
   red_edge <- nodes$red[match(edges$to, nodes$name)]
   igraph::V(g)$label <- nodes$name
-  igraph::V(g)$size <- size
+  igraph::V(g)$size <- 22
   igraph::V(g)$color <- ifelse(nodes$red, sketch_red, sketch_blue)
   igraph::V(g)$fill <- ifelse(nodes$red, sketch_red, "white")
   igraph::V(g)$fillstyle <- ifelse(nodes$red, "hachure", "solid")
@@ -132,8 +130,7 @@ rough_sketch <- function(nodes, edges, id, arrows = FALSE,
   igraph::E(g)$color <- ifelse(red_edge, sketch_red, sketch_blue)
   igraph::E(g)$width <- ifelse(red_edge, 3, 2)
   w <- roughnet::roughnet(g, width = width, height = height, chunk_name = id)
-  w$x$sketch <- list(width = width, height = height, size = size,
-                     arrows = arrows)
+  w$x$sketch <- list(width = width, height = height)
   htmlwidgets::onRender(w, sketch_js)
 }
 
@@ -163,17 +160,6 @@ function(el, x) {
     // slide was hidden, which clips the canvas
     el.innerHTML = '';
     roughnet.renderValue(el, x, roughnet.initialize(el, s.width, s.height));
-    if (!s.arrows) return;
-    var rc = rough.canvas(el.querySelector('canvas'));
-    x.data.filter(function(d) { return d.shape === 'edge'; }).forEach(function(d) {
-      // unit vector along the edge, and the tip just outside the end node
-      var dx = d.xend - d.x, dy = d.yend - d.y, len = Math.sqrt(dx * dx + dy * dy);
-      var ux = dx / len, uy = dy / len, r = s.size / 2 + 6, h = 16;
-      var tx = d.xend - ux * r, ty = d.yend - uy * r;
-      var opt = { stroke: d.color, strokeWidth: 2.5 };
-      rc.line(tx, ty, tx - h * (ux + uy * 0.6), ty - h * (uy - ux * 0.6), opt);
-      rc.line(tx, ty, tx - h * (ux - uy * 0.6), ty - h * (uy + ux * 0.6), opt);
-    });
   };
   document.fonts.load(x.font).then(draw, draw);
 }
@@ -198,16 +184,72 @@ roadmap <- function(focus = NULL, id) {
   rough_sketch(nodes, edges, id = id)
 }
 
-# The EDA cycle (slide 8): store -> wrangle -> plot -> model -> store.
-eda_cycle <- function() {
-  steps <- c("store", "wrangle", "plot", "model")
-  nodes <- data.frame(
-    name = steps,
-    x = c(0, 1.4, 0, -1.4), y = c(-1, 0, 1, 0),
-    pos = c("n", "s", "s", "s"),
-    red = FALSE
+# ---- EDA workflow (slide 8) --------------------------------------------------
+
+# store -> wrangle -> plot -> model, then back to wrangle, as an SVG. Same
+# layout as the data exploration diagram in the confirmation presentation.
+eda_workflow <- function() {
+  x <- c(store = 110, wrangle = 420, plot = 730, model = 1040)
+  mid <- 100
+
+  # a database: a cylinder in three layers, w wide and h high
+  database <- function(cx, top, w, h) {
+    l <- cx - w / 2
+    ry <- w * 0.16
+    y <- top + h * 1:3 / 3
+    c(
+      sprintf('<path d="M%g %gV%gA%g %g 0 0 0 %g %gV%g"/>',
+              l, top, top + h, w / 2, ry, l + w, top + h, top),
+      sprintf('<ellipse cx="%g" cy="%g" rx="%g" ry="%g"/>', cx, top, w / 2, ry),
+      sprintf('<path d="M%g %gA%g %g 0 0 0 %g %g"/>', l, y[1:2], w / 2, ry, l + w, y[1:2]),
+      sprintf('<circle class="solid" cx="%g" cy="%g" r="%g"/>',
+              cx + w * rep(c(0.16, 0.26, 0.36), each = 3),
+              y - h / 6 + ry * rep(c(0.95, 0.85, 0.7), each = 3), w * 0.02)
+    )
+  }
+  sparkle <- function(cx, cy, r) {
+    sprintf('<path class="thin" d="M%g %gQ%g %g %g %gQ%g %g %g %gQ%g %g %g %gQ%g %g %g %gZ"/>',
+            cx, cy - r, cx, cy, cx + r, cy, cx, cy, cx, cy + r,
+            cx, cy, cx - r, cy, cx, cy, cx, cy - r)
+  }
+  broom <- c(
+    '<path d="M468 88L481 46"  stroke-width="11"/>',
+    '<path d="M441 100Q428 136 408 152Q436 172 468 170Q486 146 483 112Z"/>',
+    '<path d="M446 82L488 95L483 112L441 99Z"/>',
+    '<path d="M436 161Q446 150 450 138M458 168Q466 158 468 146"/>'
   )
-  edges <- data.frame(from = steps, to = c(steps[-1], steps[1]))
-  rough_sketch(nodes, edges, id = "eda-cycle", arrows = TRUE,
-               width = 1000, height = 440, size = 30)
+  axes <- function(cx) {
+    sprintf('<path d="M%g %gV%gH%g"/>', cx - 65, mid - 65, mid + 65, cx + 70)
+  }
+  candles <- data.frame(x = x[["plot"]] + c(-38, -8, 22, 52),
+                        y = mid + c(10, -10, 15, -25), h = c(45, 50, 45, 40))
+  points <- data.frame(
+    x = x[["model"]] + c(-48, -32, -25, -8, 2, 20, 28, 46, 56),
+    y = mid + c(32, 45, 8, 22, -14, 4, -34, -16, -50)
+  )
+  # block arrows between the steps, then the way back to wrangle
+  from <- x[1:3] + 110
+  arrows <- c(
+    sprintf('<path class="thin" d="M%g %gh58v-16l32 26l-32 26v-16h-58Z"/>', from, mid - 10),
+    sprintf('<path class="thin" d="M%g 260h20v110H%gV292h-16l26 -32l26 32h-16v58H%gZ"/>',
+            x[["model"]] - 10, x[["wrangle"]] - 10, x[["model"]] - 10)
+  )
+
+  htmltools::HTML(paste(c(
+    '<svg class="workflow" width="1160" height="400" viewBox="0 0 1160 400" role="img"',
+    'aria-label="Store, wrangle, plot, model, then back to wrangle">',
+    database(x[["store"]], mid - 48, 115, 92),
+    database(x[["wrangle"]] - 18, mid - 25, 90, 72),
+    broom,
+    sparkle(x[["wrangle"]] + c(-2, 32), c(32, 52), c(17, 12)),
+    axes(x[c("plot", "model")]),
+    sprintf('<path d="M%g %gV%g"/>', candles$x, candles$y - candles$h, candles$y + candles$h),
+    sprintf('<rect class="solid" x="%g" y="%g" width="18" height="%g" rx="2"/>',
+            candles$x - 9, candles$y - candles$h / 2, candles$h),
+    sprintf('<circle class="solid" cx="%g" cy="%g" r="5.5"/>', points$x, points$y),
+    sprintf('<path d="M%g %gL%g %g"/>', x[["model"]] - 55, mid + 48, x[["model"]] + 65, mid - 50),
+    arrows,
+    sprintf('<text x="%g" y="225">%s</text>', x, names(x)),
+    '</svg>'
+  ), collapse = "\n"))
 }

@@ -32,8 +32,8 @@ R code from the data in `data/`.
 ## Layout
 
 - `index.qmd`: the slides.
-- `R/helpers.R`: the April-network printouts, dependency network plots, and
-  the hand-drawn roadmap and EDA cycle (roughnet).
+- `R/helpers.R`: the April-network printouts, dependency network plots, the
+  hand-drawn roadmap (roughnet) and the EDA workflow diagram.
 - `R/prepare-deps.R`: builds `data/deps.rds` from the package lists and CRAN.
 - `data/`: the data, and where it came from (`data/README.md`).
 - `monash.scss`, `styles.css`, `pictures/border.png`: the Monash style and

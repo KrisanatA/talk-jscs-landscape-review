@@ -173,15 +173,13 @@ roadmap("Data", id = "roadmap-data")
 - **Spatial**: these entities have a location. *Where*?
 :::
 
-## Explore data
+## Data analysis workflow
 
 4 steps [workflow]{.red}: store, wrangle, plot, and model
 
-::: {.sketch-centre}
 ```{r}
-eda_cycle()
+eda_workflow()
 ```
-:::
 
 ##
 

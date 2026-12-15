@@ -74,9 +74,15 @@
 .reveal .closing .licence p { margin: 0; font-size: 0.55em; text-align: left; max-width: 760px; }
 .reveal .closing .licence img { margin: 0; }
 
-/* roughnet sketches (roadmap, EDA cycle), centred */
+/* roadmap (roughnet) and EDA workflow (SVG), centred */
 .reveal .roadmap { display: flex; justify-content: center; margin-top: 50px; }
-.reveal .sketch-centre { display: flex; justify-content: center; margin-top: 10px; }
+.reveal .workflow {
+  margin-top: 40px !important;
+  fill: #fff; stroke: #000; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round;
+}
+.reveal .workflow .thin { stroke-width: 2; }
+.reveal .workflow .solid { fill: #000; stroke: none; }
+.reveal .workflow text { fill: #000; stroke: none; font-size: 32px; text-anchor: middle; }
 
 /* title slide: co-authors under the presenter, as in the paper's author order */
 .reveal .first-slide .coauthors p { font-size: 30px; margin: 8px 0; }
