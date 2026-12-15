@@ -1,0 +1,97 @@
+/* General rules, from the confirmation presentation (styles.css) */
+.center {
+  text-align: center;
+}
+
+.title {
+  font-size: 50px;
+  margin-top: 100px;
+  margin-bottom: 50px;
+  margin-left: 80px;
+  margin-right: 80px;
+  color: #006DAE;
+}
+
+.author {
+  font-weight: bold;
+  font-size: 40px;
+  margin-top: 50px;
+  margin-bottom: 20px;
+}
+
+.reveal h2 {
+  margin-bottom: 30px;
+  color: #006DAE;
+}
+
+.reveal .slides section.first-slide {
+  background-image: url("pictures/border.png");
+  background-size: 1280px 720px;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  width: 1280px;
+  height: 720px;
+}
+
+/* ---- Talk-specific layout ---- */
+
+/* red emphasis (Monash red2) */
+.reveal .red { color: #EE0220; }
+
+/* slide 2 hook: questions on top, two equal-height windows below */
+.reveal .hook h2 { margin-bottom: 0.3em; }
+.reveal .hook .questions {
+  display: flex; justify-content: space-between;
+  font-size: 0.7em; min-height: 1.6em;
+  margin: 0 0.3em 22px 0.3em; padding-bottom: 12px;
+  border-bottom: 2px dashed #006DAE;
+}
+.reveal .hook .questions p { margin: 0; }
+.reveal .hook .columns { display: flex; align-items: stretch; gap: 8px; }
+.reveal .hook .codewindow { font-size: 0.37em; margin-bottom: 0; }
+.reveal .hook .codewindow .textarea { height: 470px; padding: 12px 18px; box-sizing: border-box; overflow: hidden; }
+.reveal .hook .codewindow pre { margin: 0; box-shadow: none; }
+.reveal .hook .codewindow pre code { line-height: 1.32; max-height: none; overflow: visible; background-color: transparent; }
+
+/* sub-points drawn with "L>" arrows in the draft */
+.reveal .arrow-list ul ul { list-style: none; padding-left: 0.6em; }
+.reveal .arrow-list ul ul li { text-indent: -1.1em; padding-left: 1.1em; }
+.reveal .arrow-list ul ul li::before { content: "\21B3  "; }
+
+/* last slide: QR + link in the middle, licence strip at the bottom */
+.reveal .closing .resources {
+  display: flex; align-items: center; justify-content: center; gap: 50px;
+  margin-top: 70px;
+}
+.reveal .closing .resources p { margin: 0; text-align: left; line-height: 1.5; }
+.reveal .closing .resources .label { font-size: 1.2em; }
+.reveal .closing .licence {
+  position: absolute; left: 0; right: 0; top: 560px;
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  border-top: 2px dashed #006DAE; padding-top: 18px;
+}
+.reveal .closing .licence p { margin: 0; font-size: 0.55em; text-align: left; max-width: 760px; }
+.reveal .closing .licence img { margin: 0; }
+
+/* roadmap (roughnet) and EDA workflow (SVG), centred */
+.reveal .roadmap { display: flex; justify-content: center; margin-top: 50px; }
+.reveal .workflow {
+  margin-top: 40px !important;
+  fill: #fff; stroke: #000; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round;
+}
+.reveal .workflow .thin { stroke-width: 2; }
+.reveal .workflow .solid { fill: #000; stroke: none; }
+.reveal .workflow text { fill: #000; stroke: none; font-size: 32px; text-anchor: middle; }
+
+/* title slide: co-authors under the presenter, as in the paper's author order */
+.reveal .first-slide .coauthors p { font-size: 30px; margin: 8px 0; }
+.reveal .first-slide .coauthors p:last-child { color: #5A5A5A; font-style: italic; }
+.reveal .first-slide .conference { margin-top: 50px; font-size: 30px; }
+
+/* figures and widgets: never show scrollbars. The canvas/svg is inline by
+   default, so its baseline gap made each output a few px taller than its box */
+.reveal .cell-output-display { overflow: visible; }
+.reveal .cell-output-display canvas,
+.reveal .cell-output-display svg,
+.reveal .cell-output-display img { display: block; margin-left: auto; margin-right: auto; }
