@@ -11,6 +11,8 @@ format:
     menu: true
     width: 1280
     height: 720
+resources:
+  - hook.js
 filters:
   - roughnotation
 revealjs-plugins:
