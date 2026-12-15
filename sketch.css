@@ -69,4 +69,17 @@
 .reveal .arrow-list ul ul li { text-indent: -1.1em; padding-left: 1.1em; }
 .reveal .arrow-list ul ul li::before { content: "\21B3  "; }
 
-.reveal .closing { text-align: center; margin-top: 200px; }
+/* last slide: QR + link in the middle, licence strip at the bottom */
+.reveal .closing .resources {
+  display: flex; align-items: center; justify-content: center; gap: 50px;
+  margin-top: 70px;
+}
+.reveal .closing .resources p { margin: 0; text-align: left; line-height: 1.5; }
+.reveal .closing .resources .label { font-size: 1.2em; }
+.reveal .closing .licence {
+  position: absolute; left: 0; right: 0; top: 560px;
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  border-top: 2px dashed var(--sketch-blue); padding-top: 18px;
+}
+.reveal .closing .licence p { margin: 0; font-size: 0.55em; text-align: left; max-width: 760px; }
+.reveal .closing .licence img { margin: 0; }

@@ -359,11 +359,17 @@ roughnet roadmap: conclusion highlighted in red, [finally]{.todo}
 
 - Packages only on CRAN
 
-##
+## Resources and licence {.closing}
 
-::: {.closing}
-Creative Commons, non-commercial licence (CC BY-NC 4.0)
+::: {.resources}
+{{< qrcode https://github.com/KrisanatA/talk-jscs-landscape-review width=240 height=240 >}}
 
-[github link to this talk's slides]{.todo}
+[Slides and code:]{.label}<br>[github.com/KrisanatA/talk-jscs-landscape-review](https://github.com/KrisanatA/talk-jscs-landscape-review)
+:::
+
+::: {.licence}
+[![](https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png){fig-alt="Creative Commons BY-NC-SA 4.0 license badge"}](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+This work is licensed under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 :::
 
