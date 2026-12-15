@@ -36,8 +36,11 @@ R code from the data in `data/`.
   the hand-drawn roadmap and EDA cycle (roughnet).
 - `R/prepare-deps.R`: builds `data/deps.rds` from the package lists and CRAN.
 - `data/`: the data, and where it came from (`data/README.md`).
-- `sketch.css`, `hook.js`: the sketch style and the slide 2 underline logic.
-- `_extensions/`: Quarto extensions (roughnotation, codewindow, qrcode).
+- `monash.scss`, `styles.css`, `pictures/border.png`: the Monash style and
+  title-slide border, from the confirmation presentation; `hook.js`: the
+  slide 2 underline logic.
+- `_extensions/`: Quarto extensions (letterbox, roughnotation, codewindow,
+  qrcode).
 
 ## Licence
 

@@ -1,17 +1,16 @@
 ---
-title: "Landscape of R packages for exploring spatio-temporal networks"
-subtitle: "JSCS talk"
-author: "Krisanat Anukarnsakulchularp"
-institute: "Monash University"
+pagetitle: "Landscape of R packages for exploring spatio-temporal networks"
 format:
-  revealjs:
-    theme: simple
-    css: sketch.css
+  letterbox-revealjs:
+    css: [monash.scss, styles.css]
     include-after-body:
       - text: <script src="hook.js"></script>
+    progress: true
+    slide-number: true
+    overview: true
+    menu: true
     width: 1280
     height: 720
-    slide-number: true
 filters:
   - roughnotation
 revealjs-plugins:
@@ -57,6 +56,34 @@ model_graph <- stage_graph("model")
 n_model <- length(deps$model$packages)
 n_isolated <- sum(tidygraph::with_graph(model_graph, tidygraph::node_is_isolated()))
 ```
+
+## {.first-slide}
+
+::: {.center .title}
+
+**Landscape of R packages for exploring spatio&#8209;temporal networks**
+
+:::
+
+::: {.center}
+
+**JSCS talk**
+
+:::
+
+::: {.center .author}
+
+Krisanat Anukarnsakulchularp^1^
+
+:::
+
+::: {.center .coauthors}
+
+Natali Jokanovic^2^, Dianne Cook^1^ and Michael Lydeamore^1^
+
+^1^Monash University&emsp;^2^The Alfred Hospital and Monash University
+
+:::
 
 ## Questions: what's in this network? {.hook}
 
@@ -457,7 +484,7 @@ stage_graph("visualisation") |>
 :::
 ::: {.column width="42%"}
 - igraph and ggplot2 at the centre
-- `r n_bridge` packages ([in red]{style="color: #C0392B"}) bridge the two
+- `r n_bridge` packages ([in red]{.todo}) bridge the two
 :::
 ::::
 

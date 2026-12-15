@@ -94,7 +94,7 @@ plot_depnet <- function(g, highlight = NULL, coords = NULL, node_size = 17,
     ggraph::geom_node_point(ggplot2::aes(colour = out_degree), size = node_size) +
     ggraph::geom_node_point(
       data = \(l) l[l$hl, ],
-      shape = 21, colour = "#C0392B", stroke = 2.2, size = node_size
+      shape = 21, colour = sketch_red, stroke = 2.2, size = node_size
     ) +
     ggraph::geom_node_text(ggplot2::aes(label = name), size = label_size) +
     ggplot2::scale_colour_fermenter(palette = "Blues", direction = 1,
@@ -110,9 +110,9 @@ plot_depnet <- function(g, highlight = NULL, coords = NULL, node_size = 17,
 
 # ---- Hand-drawn talk graphics with roughnet (roadmap, EDA cycle) -------------
 
-sketch_blue <- "#5B9BD5"
-sketch_red <- "#C0392B"
-sketch_font <- "30px 'Gochi Hand'"
+sketch_blue <- "#006DAE"   # Monash blue
+sketch_red <- "#EE0220"    # Monash red2
+sketch_font <- "26px"   # size only: the family is taken from the slides (sketch_js)
 
 # Draw a small graph with roughnet at fixed pixel positions. `nodes` has name,
 # x, y (pixels, y pointing down), pos (label side) and red (TRUE/FALSE);
@@ -156,6 +156,9 @@ rough_sketch <- function(nodes, edges, extras = list(), id,
 sketch_js <- "
 function(el, x) {
   var e = x.extras, xy = HTMLWidgets.dataframeToD3(e.xy);
+  // write in the slides' own font
+  e.font = e.font + ' ' + getComputedStyle(el).fontFamily;
+  x.font = e.font;
   var def = HTMLWidgets.widgets.find(function(w) { return w.name === 'roughnet'; });
   var at = function(n) { return xy.find(function(d) { return d.name === n; }); };
   var draw = function() {
@@ -169,7 +172,8 @@ function(el, x) {
       // a red ellipse around the focus nodes, kept inside the canvas
       var ps = e.lasso.map(at);
       var xs = ps.map(function(p) { return p.x; }), ys = ps.map(function(p) { return p.y; });
-      var x0 = Math.min.apply(null, xs) - 95, x1 = Math.max.apply(null, xs) + 95;
+      var pad = ps.length > 1 ? 75 : 100;
+      var x0 = Math.min.apply(null, xs) - pad, x1 = Math.max.apply(null, xs) + pad;
       var y0 = Math.min.apply(null, ys) - 50, y1 = Math.max.apply(null, ys) + 65;
       x0 = Math.max(x0, 6); x1 = Math.min(x1, e.width - 6);
       y0 = Math.max(y0, 6); y1 = Math.min(y1, e.height - 6);
@@ -214,7 +218,7 @@ roadmap <- function(focus = NULL, note = NULL, id = "roadmap") {
   nodes <- data.frame(
     name = c("this talk", "Data", "R packages", "comparison", "conclusion",
              "store", "wrangle", "plot", "model"),
-    x = c(5.5, 1, 3.6, 6.4, 10, 5, 6.4, 7.8, 9.2),
+    x = c(5.8, 1, 3.4, 6.4, 11.2, 5, 6.4, 7.8, 9.2),
     y = c(0, 2.6, 2.6, 2.6, 2.6, 4.5, 4.5, 4.5, 4.5),
     pos = c("n", "s", "s", "e", "s", "s", "s", "s", "s")
   )
