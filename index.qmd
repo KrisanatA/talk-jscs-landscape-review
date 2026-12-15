@@ -167,13 +167,128 @@ roadmap("R packages", "next", id = "roadmap-pkgs")
 
 ## Finding packages
 
+:::: {.columns}
+::: {.column width="38%"}
 - **CRAN Task Views**: the igraph, statnet and stocnet ecosystems
 - **pkgsearch**: "(network OR graph)" + a keyword for each process
 - **Author**: packages that we knew
-
-::: {.box style="width: 65%; min-height: 260px;"}
-grViz selection flow chart (paper code, ims-review.qmd 495–605)
 :::
+::: {.column width="62%"}
+```{r}
+#| label: selection-chart
+#| out-width: "100%"
+#| out-height: "560px"
+# the paper's flow chart, code copied from ims-review.qmd (fig-selection-chart)
+library(DiagrammeR)
+selection_chart <- grViz(
+      '
+digraph flowchart {
+
+  graph [layout = dot,
+         rankdir = TB,
+         fontname = "Helvetica",
+         nodesep = 0.4,
+         ranksep = 0.4,
+         splines = ortho]
+
+  node [fontname = "Helvetica",
+        fontsize = 11,
+        shape = rectangle,
+        style = filled,
+        fillcolor = white,
+        color = black,
+        width = 4,
+        margin = "0.25,0.15"]
+
+  # ── Source boxes (side by side) ──────────────────────────────────────────
+
+  src1 [label = "Source 1: Network ecosystems\nPackages from the three major ecosystems\n(e.g. igraph, statnet, stocnet)",
+        fontname = "Helvetica-Bold",
+        width = 2.8]
+
+  src2 [label = "Source 2: pkgsearch\nQuery: (network OR graph)\nAND <task keyword>",
+        fontname = "Helvetica-Bold",
+        width = 2.8]
+
+  src3 [label = "Source 3: Author-added\nPackages known to the author but not\nsurfaced by Sources 1 or 2",
+        fontname = "Helvetica-Bold",
+        width = 2.8]
+
+  # ── Source 2 pipeline ────────────────────────────────────────────────────
+
+  identified [label = "Packages identified",
+              width = 2,
+              fontsize = 11]
+
+  manual [label = "Manual review by the author\nCriterion: able to handle the task\n(varies by task)",
+          fontname = "Helvetica-Bold",
+          width = 4]
+
+  # Outcomes of manual review (parallel)
+  included [label = "Included by author",
+            width = 2,
+            fontsize = 11]
+
+  excluded [label = "Excluded by author\n(reason recorded)",
+            width = 2,
+            fontsize = 11,
+            fontcolor = "grey40"]
+
+  reclassified [label = "Reclassified\n(if better fit for another task)",
+                width = 2.6,
+                fontsize = 11,
+                fontcolor = "grey40",
+                style = "filled,dashed"]
+
+  fexcluded [label = "Excluded from the review\n(not fit for any EDA task)",
+              width = 2,
+              fontsize = 11]
+
+  # ── Merge + deduplication ────────────────────────────────────────────────
+
+  dedup [label = "Duplicates removed:\nPackages appearing in more than one source",
+         fontname = "Helvetica-Bold",
+         width = 4]
+
+  final [label = "Final included packages",
+         width = 2,
+         fontsize = 11]
+
+  # ── Edges ────────────────────────────────────────────────────────────────
+
+  # Source 2 through screening
+  src2          -> identified
+  identified    -> manual
+
+  # Manual review fans out into two outcomes
+  manual        -> included
+  manual        -> excluded      [style = dashed]
+
+  # A subset of excluded packages are reclassified to a better-fitting task
+  # and rejoin the pool of included packages for that task
+  excluded      -> fexcluded
+  excluded      -> reclassified  [style = dashed]
+  reclassified  -> dedup     [style = dashed]
+
+  # All three sources meet at dedup
+  included      -> dedup
+  src1          -> dedup
+  src3          -> dedup
+
+  dedup         -> final
+
+  # ── Same-rank groupings ──────────────────────────────────────────────────
+
+  { rank = same; src1; src2; src3 }
+  { rank = same; included; excluded }
+}
+'
+)
+
+selection_chart
+```
+:::
+::::
 
 ## R packages as spatio-temporal network
 
