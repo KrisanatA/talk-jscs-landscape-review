@@ -49,15 +49,20 @@
 .reveal .codewindow .textarea { padding: 12px 16px; }
 .reveal .small-code pre, .reveal .small-code code { font-size: 0.55em; line-height: 1.25; }
 
-/* slide 2 scoreboard */
-.reveal table.scoreboard,
-.reveal .scoreboard table { font-size: 0.6em; margin: 0 auto; }
-.reveal .scoreboard th, .reveal .scoreboard td {
-  border-bottom: 1.5px dashed var(--sketch-blue);
-  padding: 4px 18px;
+/* slide 2 hook: questions on top, two equal-height windows below */
+.reveal .hook h2 { margin-bottom: 0.3em; }
+.reveal .hook .questions {
+  display: flex; justify-content: space-between;
+  font-size: 0.78em; min-height: 1.6em;
+  margin: 0 0.3em 22px 0.3em; padding-bottom: 12px;
+  border-bottom: 2px dashed var(--sketch-blue);
 }
-.reveal .scoreboard code { color: inherit; font-size: 0.95em; }
-.reveal .scoreboard td:last-child .rn-fragment { margin-right: 0.4em; }
+.reveal .hook .questions p { margin: 0; }
+.reveal .hook .columns { display: flex; align-items: stretch; gap: 8px; }
+.reveal .hook .codewindow { font-size: 0.37em; margin-bottom: 0; }
+.reveal .hook .codewindow .textarea { height: 470px; padding: 12px 18px; box-sizing: border-box; overflow: hidden; }
+.reveal .hook .codewindow pre { margin: 0; box-shadow: none; }
+.reveal .hook .codewindow pre code { line-height: 1.32; max-height: none; overflow: visible; }
 
 /* sub-points drawn with "L>" arrows in the draft */
 .reveal .arrow-list ul ul { list-style: none; padding-left: 0.6em; }
