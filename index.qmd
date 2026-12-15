@@ -104,10 +104,13 @@ print_marked(tg, n = darwin_row, list(
 ## First, why this problem
 
 - This type of data is everywhere
-  - Disease: contact network
-  - Traffic: road network
-  - Animal: habitat network
+  - **Public health**: disease spreads along the contact network
+  - **Transport**: traffic flows along the road network
+  - **Ecology**: animals move along the habitat network
+
+::: {.fragment}
 - I like to represent things as a network
+:::
 
 ##
 
