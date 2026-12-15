@@ -173,7 +173,7 @@ roadmap("Data", id = "roadmap-data")
 - **Spatial**: these entities have a location. *Where*?
 :::
 
-## Data analysis workflow
+## Data analysis
 
 4 steps [workflow]{.red}: store, wrangle, plot, and model
 
@@ -472,11 +472,9 @@ plot_depnet(stage_graph("wrangling"))
 #| fig-width: 7.6
 #| fig-height: 6
 #| out-width: "100%"
-# as in the paper: connected packages only, at the paper's hand-placed positions
-stage_graph("visualisation") |>
-  tidygraph::filter(!tidygraph::node_is_isolated()) |>
-  plot_depnet(highlight = bridges, node_size = 13, label_size = 2.8,
-              coords = read.csv("data/visualnet-layout.csv"))
+# connected packages at the paper's hand-placed positions
+plot_depnet(stage_graph("visualisation"), highlight = bridges,
+            coords = read.csv("data/visualnet-layout.csv"))
 ```
 :::
 ::: {.column width="42%"}
@@ -494,7 +492,7 @@ stage_graph("visualisation") |>
 #| fig-width: 7.6
 #| fig-height: 6
 #| out-width: "100%"
-plot_depnet(model_graph, node_size = 14, label_size = 2.9)
+plot_depnet(model_graph)
 ```
 :::
 ::: {.column width="42%"}

@@ -37,6 +37,9 @@ print_marked <- function(x, marks = list(), width = 48, ...) {
       "</code></pre>\n```\n", sep = "")
 }
 
+monash_blue <- "#006DAE"
+monash_red <- "#EE0220"
+
 # ---- Dependency networks (slides 13-16) -------------------------------------
 
 deps <- readRDS("data/deps.rds")
@@ -47,72 +50,83 @@ stage_graph <- function(stage) {
   d <- deps[[stage]]
   isolated <- setdiff(d$packages, c(d$edges$from, d$edges$to))
   tidygraph::as_tbl_graph(d$edges, directed = TRUE) |>
-    tidygraph::bind_nodes(data.frame(name = isolated)) |>
-    dplyr::mutate(out_degree = tidygraph::centrality_degree(mode = "out"))
+    tidygraph::bind_nodes(data.frame(name = isolated))
 }
 
-# Node positions for plot_depnet(). Connected packages get the stress layout;
-# packages with no dependency edge go in a tidy grid underneath, so they don't
-# pile up in one row. `coords` (name, x, y) overrides the layout, as the paper
-# does for visualisation with its hand-placed positions.
+# Node positions for plot_depnet(). Connected packages get the stress layout,
+# or the positions in `coords` (name, x, y); packages with no dependency edge
+# go in rows of up to six underneath.
 layout_depnet <- function(g, coords = NULL) {
   iso <- tidygraph::with_graph(g, tidygraph::node_is_isolated())
-  xy <- matrix(NA_real_, igraph::vcount(g), 2)
-  sub <- igraph::induced_subgraph(g, which(!iso))
-  xy[!iso, ] <- graphlayouts::layout_with_stress(sub)
-  if (any(iso)) {
-    rng <- range(xy[!iso, 1])
-    ncol <- max(1, ceiling(sqrt(sum(iso) * 2.5)))
-    k <- seq_len(sum(iso)) - 1
-    step <- diff(rng) / max(ncol - 1, 1)
-    xy[iso, 1] <- rng[1] + (k %% ncol) * step
-    gap <- diff(range(xy[!iso, 2])) / 4
-    xy[iso, 2] <- min(xy[!iso, 2]) - gap * (1 + k %/% ncol)
-  }
-  out <- data.frame(name = igraph::V(g)$name, x = xy[, 1], y = xy[, 2])
+  connected <- igraph::induced_subgraph(g, which(!iso))
+  xy <- graphlayouts::layout_with_stress(connected)
+  out <- data.frame(name = igraph::V(connected)$name, x = xy[, 1], y = xy[, 2])
   if (!is.null(coords)) {
     out <- dplyr::rows_update(out, coords, by = "name", unmatched = "ignore")
   }
-  out
+  xr <- range(out$x)
+  yr <- range(out$y)
+  k <- seq_len(sum(iso)) - 1
+  per_row <- min(6, sum(iso))
+  below <- data.frame(
+    name = igraph::V(g)$name[iso],
+    x = xr[1] + diff(xr) * (k %% per_row) / (per_row - 1),
+    y = yr[1] - diff(yr) * 0.15 * (1 + k %/% per_row)
+  )
+  rbind(out, below)
 }
 
-# The paper's dependency plot (Depends solid / Imports dashed, Blues by
-# out-degree), sized for a slide. Packages in `highlight` get a red ring.
-plot_depnet <- function(g, highlight = NULL, coords = NULL, node_size = 17,
-                        label_size = 3.6) {
-  lay <- layout_depnet(g, coords)
-  g <- dplyr::mutate(g, hl = name %in% highlight, x = lay$x, y = lay$y)
-  ggraph::ggraph(g, layout = "manual", x = x, y = y) +
+# The dependency plot in the style of the landscape poster (Depends solid /
+# Imports dashed, centre packages large and blue), sized for a slide. Packages
+# in `highlight` are red.
+centre_packages <- c("igraph", "network", "ggplot2", "ergm")
+
+plot_depnet <- function(g, highlight = NULL, coords = NULL) {
+  g |>
+    dplyr::left_join(layout_depnet(g, coords), by = "name") |>
+    dplyr::mutate(
+      centre = name %in% centre_packages,
+      fill = dplyr::case_when(
+        centre ~ monash_blue,
+        name %in% highlight ~ monash_red,
+        TRUE ~ "grey85"
+      )
+    ) |>
+    ggraph::ggraph(layout = "manual", x = x, y = y) +
     ggraph::geom_edge_link(
       ggplot2::aes(linetype = type),
-      colour = "grey35",
-      arrow = grid::arrow(length = grid::unit(2.5, "mm")),
-      start_cap = ggraph::circle(node_size / 2.2, "mm"),
-      end_cap = ggraph::circle(node_size / 2.2, "mm")
+      arrow = grid::arrow(length = grid::unit(3, "mm")),
+      start_cap = ggraph::circle(4, "mm"),
+      end_cap = ggraph::circle(4, "mm"),
+      edge_alpha = 0.6
     ) +
-    ggraph::geom_node_point(ggplot2::aes(colour = out_degree), size = node_size) +
     ggraph::geom_node_point(
-      data = \(l) l[l$hl, ],
-      shape = 21, colour = sketch_red, stroke = 2.2, size = node_size
+      ggplot2::aes(fill = fill, size = ifelse(centre, 11, 7)),
+      shape = 21, colour = "grey30"
     ) +
-    ggraph::geom_node_text(ggplot2::aes(label = name), size = label_size) +
-    ggplot2::scale_colour_fermenter(palette = "Blues", direction = 1,
-                                    name = "depended on by",
-                                    guide = ggplot2::guide_coloursteps(order = 1)) +
-    ggraph::scale_edge_linetype_manual(
-      values = c(Depends = "solid", Imports = "dashed"), name = NULL,
-      guide = ggplot2::guide_legend(order = 2)
+    ggraph::geom_node_text(
+      ggplot2::aes(
+        label = name,
+        fontface = ifelse(centre, "bold", "plain"),
+        size = ifelse(centre, 6, 4.6),
+        point.size = ifelse(centre, 11, 7)
+      ),
+      repel = TRUE,
+      point.padding = grid::unit(1.5, "mm"),
+      min.segment.length = Inf,
+      max.overlaps = Inf,
+      bg.colour = "white",
+      seed = 1
     ) +
+    ggplot2::scale_fill_identity() +
+    ggplot2::scale_size_identity() +
     ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = 0.1)) +
-    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.1)) +
-    ggplot2::theme_void(base_size = 13) +
-    ggplot2::theme(legend.position = "bottom")
+    ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = 0.08)) +
+    ggplot2::theme_void() +
+    ggplot2::theme(legend.position = "none")
 }
 
 # ---- Hand-drawn talk graphics with roughnet (roadmap) ------------------------
-
-sketch_blue <- "#006DAE"   # Monash blue
-sketch_red <- "#EE0220"    # Monash red2
 
 # Draw a small graph with roughnet. `nodes` has name, x, y (y pointing down;
 # roughnet rescales both to fill the canvas), pos (label side) and red
@@ -123,11 +137,11 @@ rough_sketch <- function(nodes, edges, id, width = 1100, height = 540) {
   red_edge <- nodes$red[match(edges$to, nodes$name)]
   igraph::V(g)$label <- nodes$name
   igraph::V(g)$size <- 22
-  igraph::V(g)$color <- ifelse(nodes$red, sketch_red, sketch_blue)
-  igraph::V(g)$fill <- ifelse(nodes$red, sketch_red, "white")
+  igraph::V(g)$color <- ifelse(nodes$red, monash_red, monash_blue)
+  igraph::V(g)$fill <- ifelse(nodes$red, monash_red, "white")
   igraph::V(g)$fillstyle <- ifelse(nodes$red, "hachure", "solid")
   igraph::V(g)$stroke <- ifelse(nodes$red, 3, 2)
-  igraph::E(g)$color <- ifelse(red_edge, sketch_red, sketch_blue)
+  igraph::E(g)$color <- ifelse(red_edge, monash_red, monash_blue)
   igraph::E(g)$width <- ifelse(red_edge, 3, 2)
   w <- roughnet::roughnet(g, width = width, height = height, chunk_name = id)
   w$x$sketch <- list(width = width, height = height)
