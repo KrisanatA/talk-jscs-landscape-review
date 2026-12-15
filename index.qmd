@@ -193,8 +193,8 @@ roadmap("R packages", id = "roadmap-pkgs")
 
 :::: {.columns}
 ::: {.column width="38%"}
-- **CRAN Task Views**: the igraph, statnet and stocnet ecosystems
-- **pkgsearch**: "(network OR graph)" + a keyword for each process
+- **CRAN Task Views**: the `igraph`, `statnet` and `stocnet` ecosystems
+- **`pkgsearch`**: "(network OR graph)" + a keyword for each process
 - **Author**: packages that we knew
 :::
 ::: {.column width="62%"}
@@ -437,10 +437,10 @@ plot_depnet(stage_graph("storage"))
 ```
 :::
 ::: {.column width="42%"}
-- igraph and network at the centres
-- intergraph and manynet bridge the two
-- Space: sfnetworks
-- Time: networkDynamic
+- `igraph` and `network` at the centres
+- `intergraph` and `manynet` bridge the two
+- Space: `sfnetworks`
+- Time: `networkDynamic`
 :::
 ::::
 
@@ -457,9 +457,9 @@ plot_depnet(stage_graph("wrangling"))
 ```
 :::
 ::: {.column width="42%"}
-- Same split (igraph and network)
-- tidygraph, tidy framework, builds on igraph, and sfnetworks builds on tidygraph
-- manynet bridges both families
+- Same split (`igraph` and `network`)
+- `tidygraph`, tidy framework, builds on `igraph`, and `sfnetworks` builds on `tidygraph`
+- `manynet` bridges both families
 :::
 ::::
 
@@ -478,8 +478,8 @@ plot_depnet(stage_graph("visualisation"), highlight = bridges,
 ```
 :::
 ::: {.column width="42%"}
-- igraph and ggplot2 at the centre
-- `r n_bridge` packages ([in red]{.red}) bridge the two
+- `igraph` and `ggplot2` at the centre
+- `r n_bridge` packages bridge the two
 :::
 ::::
 
@@ -496,7 +496,7 @@ plot_depnet(model_graph)
 ```
 :::
 ::: {.column width="42%"}
-- igraph and ergm (statnet)
+- `igraph` and `ergm` (`statnet`)
 - `r n_isolated` out of `r n_model` packages stand alone
 :::
 ::::
@@ -513,13 +513,13 @@ roadmap("conclusion", id = "roadmap-conclusion")
 
 :::: {.columns .arrow-list}
 ::: {.column width="60%"}
-- The centre is igraph:
+- The centre is `igraph`:
   - very fast
   - outdated interface
-  - tidygraph with better interface
+  - `tidygraph` with better interface
 - Disjoint space and time:
-  - spatial: sfnetworks
-  - time: networkDynamic and DyNet
+  - spatial: `sfnetworks`
+  - time: `networkDynamic` and `Dynet`
   - spatio-temporal: none
 :::
 ::: {.column width="40%"}
@@ -530,8 +530,8 @@ roadmap("conclusion", id = "roadmap-conclusion")
 
 ## Fixes
 
-- Add time to tidygraph → sfnetworks and ggraph get it too
-- A tidymodels-style interface for network models
+- Add time to `tidygraph` → `sfnetworks` and `ggraph` get it too
+- A `tidymodels`-style interface for network models
 - These allow for a better and easier EDA workflow
 
 ### Limitations
