@@ -87,6 +87,7 @@
 /* title slide: co-authors under the presenter, as in the paper's author order */
 .reveal .first-slide .coauthors p { font-size: 30px; margin: 8px 0; }
 .reveal .first-slide .coauthors p:last-child { color: #5A5A5A; font-style: italic; }
+.reveal .first-slide .conference { margin-top: 50px; font-size: 30px; }
 
 /* figures and widgets: never show scrollbars. The canvas/svg is inline by
    default, so its baseline gap made each output a few px taller than its box */

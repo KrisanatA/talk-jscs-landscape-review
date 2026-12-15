@@ -64,12 +64,6 @@ n_isolated <- sum(tidygraph::with_graph(model_graph, tidygraph::node_is_isolated
 
 :::
 
-::: {.center}
-
-**JSCS talk**
-
-:::
-
 ::: {.center .author}
 
 Krisanat Anukarnsakulchularp^1^
@@ -81,6 +75,12 @@ Krisanat Anukarnsakulchularp^1^
 Natali Jokanovic^2^, Dianne Cook^1^ and Michael Lydeamore^1^
 
 ^1^Monash University&emsp;^2^The Alfred Hospital and Monash University
+
+:::
+
+::: {.center .conference}
+
+**The 40th Anniversary Symposium of<br>Japanese Society of Computational Statistics**
 
 :::
 
