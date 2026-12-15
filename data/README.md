@@ -15,3 +15,6 @@
   (`pkgsearch::cran_packages()`). For each stage: the selected `packages` and
   the Depends/Imports `edges` among them. The fetch date is in
   `attr(deps, "fetched")`. Rerun the script to refresh the CRAN snapshot.
+- `visualnet-layout.csv`: the paper's hand-placed node positions for the
+  visualisation dependency network, copied unchanged from
+  `../landscape-review/data/visualnet-layout.csv`.

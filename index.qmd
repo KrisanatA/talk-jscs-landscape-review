@@ -47,6 +47,15 @@ tg <- as_tbl_graph(g) |>
   select(from, to, origin, dest, weight, month) |>
   activate(nodes)
 darwin_row <- which(V(g)$name == "Darwin")[1]   # print enough rows to show Darwin
+
+# Counts for slides 15 and 16, from the CRAN snapshot in data/deps.rds
+vis_edges <- deps$visualisation$edges
+bridges <- intersect(vis_edges$to[vis_edges$from == "igraph"],
+                     vis_edges$to[vis_edges$from == "ggplot2"])
+n_bridge <- length(bridges)
+model_graph <- stage_graph("model")
+n_model <- length(deps$model$packages)
+n_isolated <- sum(tidygraph::with_graph(model_graph, tidygraph::node_is_isolated()))
 ```
 
 ## Questions: what's in this network? {.hook}
@@ -269,9 +278,13 @@ roughnet roadmap: comparison subtree (store, wrangle, plot, model) highlighted i
 
 :::: {.columns}
 ::: {.column width="58%"}
-::: {.box .tall}
+```{r}
+#| label: depnet-storage
+#| fig-width: 7.6
+#| fig-height: 6
+#| out-width: "100%"
 plot_depnet(stage_graph("storage"))
-:::
+```
 :::
 ::: {.column width="42%"}
 - igraph and network at the centres
@@ -285,9 +298,13 @@ plot_depnet(stage_graph("storage"))
 
 :::: {.columns}
 ::: {.column width="58%"}
-::: {.box .tall}
+```{r}
+#| label: depnet-wrangling
+#| fig-width: 7.6
+#| fig-height: 6
+#| out-width: "100%"
 plot_depnet(stage_graph("wrangling"))
-:::
+```
 :::
 ::: {.column width="42%"}
 - Same split (igraph and network)
@@ -300,13 +317,21 @@ plot_depnet(stage_graph("wrangling"))
 
 :::: {.columns}
 ::: {.column width="58%"}
-::: {.box .tall}
-plot_depnet(stage_graph("visualisation"), highlight = bridges)
-:::
+```{r}
+#| label: depnet-visualisation
+#| fig-width: 7.6
+#| fig-height: 6
+#| out-width: "100%"
+# as in the paper: connected packages only, at the paper's hand-placed positions
+stage_graph("visualisation") |>
+  tidygraph::filter(!tidygraph::node_is_isolated()) |>
+  plot_depnet(highlight = bridges, node_size = 13, label_size = 2.8,
+              coords = read.csv("data/visualnet-layout.csv"))
+```
 :::
 ::: {.column width="42%"}
 - igraph and ggplot2 at the centre
-- `n_bridge` packages bridge the two [(highlight them in red)]{.todo}
+- `r n_bridge` packages ([in red]{style="color: #C0392B"}) bridge the two
 :::
 ::::
 
@@ -314,13 +339,17 @@ plot_depnet(stage_graph("visualisation"), highlight = bridges)
 
 :::: {.columns}
 ::: {.column width="58%"}
-::: {.box .tall}
-plot_depnet(stage_graph("model"))
-:::
+```{r}
+#| label: depnet-model
+#| fig-width: 7.6
+#| fig-height: 6
+#| out-width: "100%"
+plot_depnet(model_graph, node_size = 14, label_size = 2.9)
+```
 :::
 ::: {.column width="42%"}
 - igraph and ergm (statnet)
-- `n_isolated` out of `n_model` packages stand alone
+- `r n_isolated` out of `r n_model` packages stand alone
 :::
 ::::
 
