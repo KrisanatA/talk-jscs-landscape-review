@@ -2,6 +2,5 @@ index_files/
 index.html
 .quarto/
 .Rproj.user
-renv/library
 .DS_Store
 _dev/
