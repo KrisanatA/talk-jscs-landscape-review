@@ -651,7 +651,7 @@ keyword_table()
 Identified = returned by `pkgsearch`, then included or excluded by manual review. Final = included + ecosystem + author − duplicates.
 :::
 
-## Appendix: what we recorded for each package {.appendix visibility="uncounted"}
+## Appendix: task checklist {.appendix visibility="uncounted"}
 
 ::: {.labelled}
 - **Storage**\
