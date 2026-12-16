@@ -13,6 +13,7 @@ format:
     height: 720
 resources:
   - hook.js
+  - pictures/border.png
 filters:
   - roughnotation
 revealjs-plugins:
