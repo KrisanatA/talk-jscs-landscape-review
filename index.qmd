@@ -600,10 +600,12 @@ roadmap("conclusion", id = "roadmap-conclusion")
 - A `tidymodels`-style interface for network models
 - These allow for a better and easier EDA workflow
 
+::: {.fragment}
 ### Limitations {.separated}
 
 - Packages only on CRAN
 - Last queried on 9 November 2026, and with AI, things change really fast
+:::
 
 ## Resources and licence {.closing}
 
