@@ -95,3 +95,20 @@
 .reveal .cell-output-display canvas,
 .reveal .cell-output-display svg,
 .reveal .cell-output-display img { display: block; margin-left: auto; margin-right: auto; }
+
+/* text beside a picture: centred on the picture, with room between bullets */
+.reveal .side-by-side { display: flex; align-items: center; gap: 40px; }
+.reveal .side-by-side > .column { flex: 1 1 auto; min-width: 0; box-sizing: border-box; }
+.reveal .side-by-side li { line-height: 1.4; }
+.reveal .side-by-side li + li { margin-top: 0.6em; }
+
+/* comparison slides: the same window on all four, with that slide's tab active.
+   The text goes back to the slides' own font and size (the window sets code style) */
+.reveal .comparison .codewindow {
+  font-family: inherit; font-size: 1em; overflow-wrap: normal; margin-bottom: 0;
+  --codewindow-header-height: 44px;
+}
+.reveal .comparison .codewindow .header { font-family: monospace; font-size: 24px; }
+.reveal .comparison .codewindow .textarea {
+  height: 530px; padding: 10px 24px; box-sizing: border-box; overflow: hidden;
+}

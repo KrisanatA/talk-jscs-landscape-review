@@ -194,13 +194,13 @@ roadmap("R packages", id = "roadmap-pkgs")
 
 ## Finding packages
 
-:::: {.columns}
-::: {.column width="38%"}
+:::: {.columns .side-by-side}
+::: {.column width="45%"}
 - **CRAN Task Views**: the `igraph`, `statnet` and `stocnet` ecosystems
 - **`pkgsearch`**: "(network OR graph)" + a keyword for each process
 - **Author**: packages that we knew
 :::
-::: {.column width="62%"}
+::: {.column width="55%"}
 ```{r}
 #| label: selection-chart
 #| out-width: "100%"
@@ -214,18 +214,18 @@ digraph flowchart {
   graph [layout = dot,
          rankdir = TB,
          fontname = "Helvetica",
-         nodesep = 0.4,
-         ranksep = 0.4,
+         nodesep = 0.25,
+         ranksep = 0.35,
          splines = ortho]
 
   node [fontname = "Helvetica",
-        fontsize = 11,
+        fontsize = 14,
         shape = rectangle,
         style = filled,
         fillcolor = white,
         color = black,
         width = 4,
-        margin = "0.25,0.15"]
+        margin = "0.25,0.1"]
 
   # ── Source boxes (side by side) ──────────────────────────────────────────
 
@@ -245,7 +245,7 @@ digraph flowchart {
 
   identified [label = "Packages identified",
               width = 2,
-              fontsize = 11]
+              fontsize = 14]
 
   manual [label = "Manual review by the author\nCriterion: able to handle the task\n(varies by task)",
           fontname = "Helvetica-Bold",
@@ -254,22 +254,22 @@ digraph flowchart {
   # Outcomes of manual review (parallel)
   included [label = "Included by author",
             width = 2,
-            fontsize = 11]
+            fontsize = 14]
 
   excluded [label = "Excluded by author\n(reason recorded)",
             width = 2,
-            fontsize = 11,
+            fontsize = 14,
             fontcolor = "grey40"]
 
   reclassified [label = "Reclassified\n(if better fit for another task)",
                 width = 2.6,
-                fontsize = 11,
+                fontsize = 14,
                 fontcolor = "grey40",
                 style = "filled,dashed"]
 
   fexcluded [label = "Excluded from the review\n(not fit for any EDA task)",
               width = 2,
-              fontsize = 11]
+              fontsize = 14]
 
   # ── Merge + deduplication ────────────────────────────────────────────────
 
@@ -279,7 +279,7 @@ digraph flowchart {
 
   final [label = "Final included packages",
          width = 2,
-         fontsize = 11]
+         fontsize = 14]
 
   # ── Edges ────────────────────────────────────────────────────────────────
 
@@ -319,17 +319,17 @@ selection_chart
 
 ## R packages as spatio-temporal network
 
-:::: {.columns}
-::: {.column width="32%"}
+:::: {.columns .side-by-side}
+::: {.column width="40%"}
 - **Network**: nodes are the reviewed packages; edges are package dependencies
 - **Time**: CRAN release dates
 - **Space**: the maintainer's country
 :::
-::: {.column width="68%"}
+::: {.column width="60%"}
 ```{r}
 #| label: depnet-spacetime
-#| fig-width: 12
-#| fig-height: 6.5
+#| fig-width: 6
+#| fig-height: 4
 #| out-width: "100%"
 # the paper's figure, code copied from ims-review.qmd (fig-depnet-spacetime)
 library(ggraph)
@@ -427,85 +427,145 @@ roadmap(c("comparison", "store", "wrangle", "plot", "model"),
 ```
 :::
 
-## Storage
+## Storage {.comparison}
 
-:::: {.columns}
-::: {.column width="58%"}
+::::::: {.codewindow}
+:::::: {.editor .active}
+store
+
+::::: {.columns .side-by-side}
+:::: {.column width="50%"}
 ```{r}
 #| label: depnet-storage
-#| fig-width: 7.6
-#| fig-height: 6
+#| fig-width: 6.3
+#| fig-height: 5.2
 #| out-width: "100%"
 plot_depnet(stage_graph("storage"),
             highlight = c("intergraph", "manynet", "sfnetworks",
                           "networkDynamic"))
 ```
-:::
-::: {.column width="42%"}
+::::
+:::: {.column width="50%"}
 - `igraph` and `network` at the centres
 - `intergraph` and `manynet` bridge the two
 - Space: `sfnetworks`
 - Time: `networkDynamic`
-:::
 ::::
+:::::
+::::::
+::: {.editor}
+wrangle
+:::
+::: {.editor}
+plot
+:::
+::: {.editor}
+model
+:::
+:::::::
 
-## Wrangling
+## Wrangling {.comparison}
 
-:::: {.columns}
-::: {.column width="58%"}
+::::::: {.codewindow}
+::: {.editor}
+store
+:::
+:::::: {.editor .active}
+wrangle
+
+::::: {.columns .side-by-side}
+:::: {.column width="50%"}
 ```{r}
 #| label: depnet-wrangling
-#| fig-width: 7.6
-#| fig-height: 6
+#| fig-width: 6.3
+#| fig-height: 5.2
 #| out-width: "100%"
 plot_depnet(stage_graph("wrangling"),
             highlight = c("tidygraph", "sfnetworks", "manynet"))
 ```
-:::
-::: {.column width="42%"}
+::::
+:::: {.column width="50%"}
 - Same split (`igraph` and `network`)
 - `tidygraph`, tidy framework, builds on `igraph`, and `sfnetworks` builds on `tidygraph`
 - `manynet` bridges both families
-:::
 ::::
+:::::
+::::::
+::: {.editor}
+plot
+:::
+::: {.editor}
+model
+:::
+:::::::
 
-## Visualisation
+## Visualisation {.comparison}
 
-:::: {.columns}
-::: {.column width="58%"}
+::::::: {.codewindow}
+::: {.editor}
+store
+:::
+::: {.editor}
+wrangle
+:::
+:::::: {.editor .active}
+plot
+
+::::: {.columns .side-by-side}
+:::: {.column width="50%"}
 ```{r}
 #| label: depnet-visualisation
-#| fig-width: 7.6
-#| fig-height: 6
+#| fig-width: 6.3
+#| fig-height: 5.2
 #| out-width: "100%"
 # connected packages at the paper's hand-placed positions
 plot_depnet(stage_graph("visualisation"), highlight = bridges,
             coords = read.csv("data/visualnet-layout.csv"))
 ```
-:::
-::: {.column width="42%"}
+::::
+:::: {.column width="50%"}
 - `igraph` and `ggplot2` at the centre
 - `r n_bridge` packages bridge the two
-:::
 ::::
+:::::
+::::::
+::: {.editor}
+model
+:::
+:::::::
 
-## Model
+## Model {.comparison}
 
-:::: {.columns}
-::: {.column width="58%"}
+::::::: {.codewindow}
+::: {.editor}
+store
+:::
+::: {.editor}
+wrangle
+:::
+::: {.editor}
+plot
+:::
+:::::: {.editor .active}
+model
+
+::::: {.columns .side-by-side}
+:::: {.column width="50%"}
 ```{r}
 #| label: depnet-model
-#| fig-width: 7.6
-#| fig-height: 6
+#| fig-width: 6.3
+#| fig-height: 5.2
 #| out-width: "100%"
 plot_depnet(model_graph, highlight = isolated)
 ```
-:::
-::: {.column width="42%"}
+::::
+:::: {.column width="50%"}
 - `igraph` and `ergm` (`statnet`)
 - `r n_isolated` out of `r n_model` packages stand alone
-:::
 ::::
+:::::
+::::::
+:::::::
 
 ##
 
