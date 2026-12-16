@@ -427,7 +427,7 @@ roadmap(c("comparison", "store", "wrangle", "plot", "model"),
 ```
 :::
 
-## Storage {.comparison}
+## Comparison {.comparison}
 
 ::::::: {.codewindow}
 :::::: {.editor .active}
@@ -464,7 +464,7 @@ model
 :::
 :::::::
 
-## Wrangling {.comparison}
+## Comparison {.comparison}
 
 ::::::: {.codewindow}
 ::: {.editor}
@@ -499,7 +499,7 @@ model
 :::
 :::::::
 
-## Visualisation {.comparison}
+## Comparison {.comparison}
 
 ::::::: {.codewindow}
 ::: {.editor}
@@ -534,7 +534,7 @@ model
 :::
 :::::::
 
-## Model {.comparison}
+## Comparison {.comparison}
 
 ::::::: {.codewindow}
 ::: {.editor}
@@ -600,9 +600,10 @@ roadmap("conclusion", id = "roadmap-conclusion")
 - A `tidymodels`-style interface for network models
 - These allow for a better and easier EDA workflow
 
-### Limitations
+### Limitations {.separated}
 
 - Packages only on CRAN
+- Last queried on 9 November 2026, and packages change really fast
 
 ## Resources and licence {.closing}
 

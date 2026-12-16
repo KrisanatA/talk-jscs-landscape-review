@@ -112,3 +112,6 @@
 .reveal .comparison .codewindow .textarea {
   height: 530px; padding: 10px 24px; box-sizing: border-box; overflow: hidden;
 }
+
+/* a sub-heading that starts a separate part of the slide (Fixes | Limitations) */
+.reveal h3.separated { margin-top: 50px; padding-top: 40px; border-top: 2px dashed #006DAE; }
