@@ -195,18 +195,24 @@ roadmap("R packages", id = "roadmap-pkgs")
 
 ## Finding packages
 
-:::: {.columns .side-by-side}
-::: {.column width="45%"}
-- **CRAN Task Views**: the `igraph`, `statnet` and `stocnet` ecosystems
-- **`pkgsearch`**: "(network OR graph)" + a keyword for each process
-- **Author**: packages that we knew
+:::: {.columns .side-by-side .labelled}
+::: {.column width="47%"}
+- **Source 1: CRAN Task Views**\
+  the `igraph`, `statnet` and\
+  `stocnet` ecosystems
+- **Source 2: `pkgsearch` package**\
+  "(network OR graph)" +\
+  a keyword for each process
+- **Source 3: Author**\
+  packages that we knew
 :::
-::: {.column width="55%"}
+::: {.column width="53%"}
 ```{r}
 #| label: selection-chart
 #| out-width: "100%"
 #| out-height: "560px"
-# the paper's flow chart, code copied from ims-review.qmd (fig-selection-chart)
+# the paper's flow chart, code copied from ims-review.qmd (fig-selection-chart);
+# labels wrapped tighter so the text is larger on the slide
 library(DiagrammeR)
 selection_chart <- grViz(
       '
@@ -215,8 +221,8 @@ digraph flowchart {
   graph [layout = dot,
          rankdir = TB,
          fontname = "Helvetica",
-         nodesep = 0.25,
-         ranksep = 0.35,
+         nodesep = 0.2,
+         ranksep = 0.3,
          splines = ortho]
 
   node [fontname = "Helvetica",
@@ -225,61 +231,61 @@ digraph flowchart {
         style = filled,
         fillcolor = white,
         color = black,
-        width = 4,
-        margin = "0.25,0.1"]
+        width = 1.5,
+        margin = "0.18,0.07"]
 
   # ── Source boxes (side by side) ──────────────────────────────────────────
 
-  src1 [label = "Source 1: Network ecosystems\nPackages from the three major ecosystems\n(e.g. igraph, statnet, stocnet)",
+  src1 [label = "Source 1:\nNetwork ecosystems\nPackages from the three\nmajor ecosystems (e.g.\nigraph, statnet, stocnet)",
         fontname = "Helvetica-Bold",
-        width = 2.8]
+        width = 2]
 
-  src2 [label = "Source 2: pkgsearch\nQuery: (network OR graph)\nAND <task keyword>",
+  src2 [label = "Source 2:\npkgsearch\nQuery: (network OR graph)\nAND <task keyword>",
         fontname = "Helvetica-Bold",
-        width = 2.8]
+        width = 2]
 
-  src3 [label = "Source 3: Author-added\nPackages known to the author but not\nsurfaced by Sources 1 or 2",
+  src3 [label = "Source 3:\nAuthor-added\nPackages known to the\nauthor but not surfaced\nby Sources 1 or 2",
         fontname = "Helvetica-Bold",
-        width = 2.8]
+        width = 2]
 
   # ── Source 2 pipeline ────────────────────────────────────────────────────
 
   identified [label = "Packages identified",
-              width = 2,
+              width = 1.5,
               fontsize = 14]
 
   manual [label = "Manual review by the author\nCriterion: able to handle the task\n(varies by task)",
           fontname = "Helvetica-Bold",
-          width = 4]
+          width = 2.4]
 
   # Outcomes of manual review (parallel)
   included [label = "Included by author",
-            width = 2,
+            width = 1.5,
             fontsize = 14]
 
   excluded [label = "Excluded by author\n(reason recorded)",
-            width = 2,
+            width = 1.5,
             fontsize = 14,
             fontcolor = "grey40"]
 
-  reclassified [label = "Reclassified\n(if better fit for another task)",
-                width = 2.6,
+  reclassified [label = "Reclassified\n(if better fit\nfor another task)",
+                width = 1.5,
                 fontsize = 14,
                 fontcolor = "grey40",
                 style = "filled,dashed"]
 
   fexcluded [label = "Excluded from the review\n(not fit for any\ndata analysis task)",
-              width = 2,
+              width = 1.5,
               fontsize = 14]
 
   # ── Merge + deduplication ────────────────────────────────────────────────
 
-  dedup [label = "Duplicates removed:\nPackages appearing in more than one source",
+  dedup [label = "Duplicates removed:\nPackages appearing in\nmore than one source",
          fontname = "Helvetica-Bold",
-         width = 4]
+         width = 2.4]
 
   final [label = "Final included packages",
-         width = 2,
+         width = 1.5,
          fontsize = 14]
 
   # ── Edges ────────────────────────────────────────────────────────────────
@@ -307,7 +313,8 @@ digraph flowchart {
 
   # ── Same-rank groupings ──────────────────────────────────────────────────
 
-  { rank = same; src1; src2; src3 }
+  # invisible edges keep the sources in order, left to right
+  { rank = same; src1 -> src2 -> src3 [style = invis] }
   { rank = same; included; excluded }
 }
 '
@@ -320,13 +327,17 @@ selection_chart
 
 ## R packages as spatio-temporal network
 
-:::: {.columns .side-by-side}
-::: {.column width="40%"}
-- **Network**: nodes are the reviewed packages; edges are package dependencies
-- **Time**: CRAN release dates
-- **Space**: the maintainer's country
+:::: {.columns .side-by-side .labelled}
+::: {.column width="38%"}
+- **Network**\
+  nodes are the reviewed packages;\
+  edges are package dependencies
+- **Time**\
+  CRAN release dates
+- **Space**\
+  the maintainer's country
 :::
-::: {.column width="60%"}
+::: {.column width="62%"}
 ```{r}
 #| label: depnet-spacetime
 #| fig-width: 6
@@ -411,10 +422,10 @@ ggraph(country_net, layout = "sf") +
   ) +
   scale_size_area(max_size = 6, breaks = c(1, 10, 20), name = "packages") +
   facet_nodes(~snapshot, ncol = 2) +
-  # crop to the populated latitudes (about 55S to 80N)
-  coord_sf(crs = crs, ylim = c(-6.2e6, 8.2e6), expand = FALSE) +
-  theme_void(base_size = 9) +
-  theme(legend.position = "bottom")
+  # crop to the populated latitudes (about 55S to 80N) and the empty Pacific
+  coord_sf(crs = crs, xlim = c(-12.2e6, 15e6), ylim = c(-6.2e6, 8.2e6), expand = FALSE) +
+  theme_void(base_size = 11) +
+  theme(legend.position = "bottom", panel.spacing = unit(6, "pt"))
 ```
 :::
 ::::

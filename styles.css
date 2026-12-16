@@ -104,6 +104,13 @@
 .reveal .side-by-side li { line-height: 1.4; }
 .reveal .side-by-side li + li { margin-top: 0.6em; }
 
+/* slides 10 and 11: a blue label with its explanation, smaller, underneath */
+.reveal .labelled ul { list-style: none; margin-left: 0; padding-left: 0; }
+.reveal .labelled li { font-size: 0.8em; line-height: 1.35; }
+.reveal .labelled li + li { margin-top: 0; padding-top: 0.9em; }
+.reveal .labelled li strong { font-size: 1.25em; color: #006DAE; }
+.reveal .labelled li strong code { color: inherit; }
+
 /* comparison slides: the same window on all four, with that slide's tab active.
    The text goes back to the slides' own font and size (the window sets code style) */
 .reveal .comparison .codewindow {
