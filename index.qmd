@@ -136,7 +136,7 @@ print_marked(tg, n = darwin_row, list(
 
 - **Data**: what is spatio-temporal network data
 - **R packages**: how we picked the packages
-- **EDA review**: store, wrangle, plot and model
+- **Data analysis**: store, wrangle, plot and model
 - **Conclusion**: what's next
 
 ## First, why this problem
@@ -267,7 +267,7 @@ digraph flowchart {
                 fontcolor = "grey40",
                 style = "filled,dashed"]
 
-  fexcluded [label = "Excluded from the review\n(not fit for any EDA task)",
+  fexcluded [label = "Excluded from the review\n(not fit for any\ndata analysis task)",
               width = 2,
               fontsize = 14]
 
@@ -598,7 +598,7 @@ roadmap("conclusion", id = "roadmap-conclusion")
 
 - Add time to `tidygraph` → `sfnetworks` and `ggraph` get it too
 - A `tidymodels`-style interface for network models
-- These allow for a better and easier EDA workflow
+- These allow for a better and easier data analysis workflow
 
 ::: {.fragment}
 ### Limitations {.separated}
