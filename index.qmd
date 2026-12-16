@@ -579,18 +579,25 @@ roadmap("conclusion", id = "roadmap-conclusion")
 
 :::: {.columns .arrow-list}
 ::: {.column width="60%"}
+::: {.fragment}
 - The centre is `igraph`:
   - very fast
   - outdated interface
   - `tidygraph` with better interface
+:::
+
+::: {.fragment}
 - Disjoint space and time:
   - spatial: `sfnetworks`
   - time: `networkDynamic` and `Dynet`
   - spatio-temporal: none
 :::
+:::
 ::: {.column width="40%"}
+::: {.fragment}
 - Modelling is scattered
   - every model has its own interface
+:::
 :::
 ::::
 
