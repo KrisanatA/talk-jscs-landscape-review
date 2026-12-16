@@ -53,6 +53,8 @@
 .reveal .hook .codewindow .textarea { height: 470px; padding: 12px 18px; box-sizing: border-box; overflow: hidden; }
 .reveal .hook .codewindow pre { margin: 0; box-shadow: none; }
 .reveal .hook .codewindow pre code { line-height: 1.32; max-height: none; overflow: visible; background-color: transparent; }
+/* circled words keep the printout colour (the theme paints every code span blue) */
+.reveal .hook .codewindow pre code span { color: inherit; }
 
 /* sub-points drawn with "L>" arrows in the draft */
 .reveal .arrow-list ul ul { list-style: none; padding-left: 0.6em; }
