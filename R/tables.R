@@ -1,7 +1,5 @@
-# Appendix tables, following the paper's tables (ims-review.qmd: tbl-queriestable,
-# tbl-storage, tbl-wrangling, tbl-visual, tbl-model), sized for a slide.
-
-# ---- Keyword search ----------------------------------------------------------
+# Appendix: the keyword search table, following the paper's (ims-review.qmd:
+# tbl-queriestable), sized for a slide.
 
 search_tasks <- tibble::tribble(
   ~task,               ~file,           ~process,        ~keyword,
@@ -41,44 +39,4 @@ keyword_table <- function() {
       align = c("l", "l", rep("c", 7))
     ) |>
     kableExtra::add_header_above(c(" " = 2, "pkgsearch" = 3, "Other sources" = 3, " " = 1))
-}
-
-# ---- Headings of the summary tables ------------------------------------------
-
-# Only the heading of each task's summary table. Each is a list of column
-# groups; an unnamed group has no label above its columns.
-summary_headings <- list(
-  Storage = list(
-    c("Package", "Storage object", "Description", "Compatibility"),
-    Spatial = c("Coordinate-aware", "CRS"),
-    Temporal = c("Structure", "Attributes")
-  ),
-  Wrangling = list(
-    c("Package", "Description", "Storage"),
-    Capabilities = c("Subset", "Modify attr.", "Access attr.", "Sort", "Aggregate",
-                     "Combine", "Sampling", "Tidyverse style"),
-    Wrangling = c("Spatial", "Temporal")
-  ),
-  Visualisation = list(
-    c("Package", "Description", "Layout"),
-    "Visualisation task" = c("Spatial", "Temporal", "Interactive")
-  ),
-  "Statistical model" = list(
-    c("Package", "Family"),
-    "From object to model" = c("Input", "Spatial", "Temporal"),
-    "Exploring the fit" = c("Simulate", "Diagnostics")
-  )
-)
-
-heading_tables <- function() {
-  one <- function(task, groups) {
-    top <- sprintf('<th colspan="%d"%s>%s</th>', lengths(groups),
-                   ifelse(names(groups) == "", "", ' class="group"'), names(groups))
-    cols <- sprintf("<th>%s</th>", unlist(groups))
-    paste0('<p class="task">', task, "</p>",
-           '<table class="appendix-table heading-only" data-quarto-disable-processing="true"><thead><tr>',
-           paste(top, collapse = ""), "</tr><tr>", paste(cols, collapse = ""),
-           "</tr></thead></table>")
-  }
-  htmltools::HTML(paste(Map(one, names(summary_headings), summary_headings), collapse = "\n"))
 }

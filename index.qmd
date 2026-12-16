@@ -651,8 +651,17 @@ keyword_table()
 Identified = returned by `pkgsearch`, then included or excluded by manual review. Final = included + ecosystem + author − duplicates.
 :::
 
-## Appendix: what each summary table records {.appendix visibility="uncounted"}
+## Appendix: what we recorded for each package {.appendix visibility="uncounted"}
 
-```{r}
-heading_tables()
-```
+::: {.labelled}
+- **Storage**\
+  storage object, compatibility, space (coordinates, CRS) and\
+  time (structure, attributes)
+- **Wrangling**\
+  subset, modify and access attributes, sort, aggregate, combine, sampling,\
+  tidyverse style, spatial and temporal wrangling
+- **Visualisation**\
+  layout, spatial, temporal and interactive
+- **Statistical model**\
+  input, spatial, temporal, simulate and diagnostics
+:::

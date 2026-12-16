@@ -125,7 +125,7 @@
 /* a sub-heading that starts a separate part of the slide (Fixes | Limitations) */
 .reveal h3.separated { margin-top: 50px; padding-top: 40px; border-top: 2px dashed #006DAE; }
 
-/* appendix tables, ruled like the paper's tables */
+/* appendix: keyword table, ruled like the paper's tables */
 .reveal .appendix h2 { font-size: 1.25em; margin-bottom: 14px; }
 .reveal table.appendix-table {
   width: 100%; margin: 0; border-collapse: collapse;
@@ -140,7 +140,3 @@
 .reveal .appendix .key { margin-top: 10px; font-size: 18px; color: #5A5A5A; }
 .reveal .appendix .key p { margin: 0; }
 .reveal .appendix .key code { font-size: 1em; color: inherit; background: none; }
-/* heading row only: the task's name above its table heading */
-.reveal .appendix .task { margin: 20px 0 4px; font-size: 24px; font-weight: bold; color: #006DAE; }
-.reveal table.heading-only th { padding: 5px 6px; text-align: left; }
-.reveal table.heading-only th.group { text-align: center; border-bottom: 1px solid #969696; }
