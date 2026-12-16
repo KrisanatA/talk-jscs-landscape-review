@@ -124,3 +124,23 @@
 
 /* a sub-heading that starts a separate part of the slide (Fixes | Limitations) */
 .reveal h3.separated { margin-top: 50px; padding-top: 40px; border-top: 2px dashed #006DAE; }
+
+/* appendix tables, ruled like the paper's tables */
+.reveal .appendix h2 { font-size: 1.25em; margin-bottom: 14px; }
+.reveal table.appendix-table {
+  width: 100%; margin: 0; border-collapse: collapse;
+  font-size: 20px; line-height: 1.3;
+  border-top: 2px solid #000; border-bottom: 2px solid #000;
+}
+.reveal table.appendix-table th,
+.reveal table.appendix-table td { padding: 8px 6px; border: none; vertical-align: top; }
+.reveal table.appendix-table thead tr:last-child th { border-bottom: 1px solid #000; vertical-align: bottom; }
+.reveal table.appendix-table tbody tr + tr td { border-top: 1px solid #E6E6E6; }
+.reveal table.appendix-table td:first-child { font-weight: bold; color: #006DAE; }
+.reveal .appendix .key { margin-top: 10px; font-size: 18px; color: #5A5A5A; }
+.reveal .appendix .key p { margin: 0; }
+.reveal .appendix .key code { font-size: 1em; color: inherit; background: none; }
+/* heading row only: the task's name above its table heading */
+.reveal .appendix .task { margin: 20px 0 4px; font-size: 24px; font-weight: bold; color: #006DAE; }
+.reveal table.heading-only th { padding: 5px 6px; text-align: left; }
+.reveal table.heading-only th.group { text-align: center; border-bottom: 1px solid #969696; }

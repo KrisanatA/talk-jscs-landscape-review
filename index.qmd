@@ -33,6 +33,7 @@ library(igraph)
 library(dplyr)
 library(tsibble)
 source("R/helpers.R")
+source("R/tables.R")
 
 # The April flights network, and the same network as igraph and as a wrangled tidygraph
 x <- readRDS("data/april-network.rds")
@@ -640,3 +641,18 @@ roadmap("conclusion", id = "roadmap-conclusion")
 This work is licensed under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 :::
 
+## Appendix: keyword search {.appendix visibility="uncounted"}
+
+```{r}
+keyword_table()
+```
+
+::: {.key}
+Identified = returned by `pkgsearch`, then included or excluded by manual review. Final = included + ecosystem + author − duplicates.
+:::
+
+## Appendix: what each summary table records {.appendix visibility="uncounted"}
+
+```{r}
+heading_tables()
+```
