@@ -603,7 +603,7 @@ roadmap("conclusion", id = "roadmap-conclusion")
 ### Limitations {.separated}
 
 - Packages only on CRAN
-- Last queried on 9 November 2026, and packages change really fast
+- Last queried on 9 November 2026, and with AI, things change really fast
 
 ## Resources and licence {.closing}
 
