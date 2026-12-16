@@ -55,7 +55,8 @@ bridges <- intersect(vis_edges$to[vis_edges$from == "igraph"],
 n_bridge <- length(bridges)
 model_graph <- stage_graph("model")
 n_model <- length(deps$model$packages)
-n_isolated <- sum(tidygraph::with_graph(model_graph, tidygraph::node_is_isolated()))
+isolated <- igraph::V(model_graph)$name[igraph::degree(model_graph) == 0]
+n_isolated <- length(isolated)
 ```
 
 ## {.first-slide}
@@ -435,7 +436,9 @@ roadmap(c("comparison", "store", "wrangle", "plot", "model"),
 #| fig-width: 7.6
 #| fig-height: 6
 #| out-width: "100%"
-plot_depnet(stage_graph("storage"))
+plot_depnet(stage_graph("storage"),
+            highlight = c("intergraph", "manynet", "sfnetworks",
+                          "networkDynamic"))
 ```
 :::
 ::: {.column width="42%"}
@@ -455,7 +458,8 @@ plot_depnet(stage_graph("storage"))
 #| fig-width: 7.6
 #| fig-height: 6
 #| out-width: "100%"
-plot_depnet(stage_graph("wrangling"))
+plot_depnet(stage_graph("wrangling"),
+            highlight = c("tidygraph", "sfnetworks", "manynet"))
 ```
 :::
 ::: {.column width="42%"}
@@ -494,7 +498,7 @@ plot_depnet(stage_graph("visualisation"), highlight = bridges,
 #| fig-width: 7.6
 #| fig-height: 6
 #| out-width: "100%"
-plot_depnet(model_graph)
+plot_depnet(model_graph, highlight = isolated)
 ```
 :::
 ::: {.column width="42%"}

@@ -78,7 +78,7 @@ layout_depnet <- function(g, coords = NULL) {
 
 # The dependency plot in the style of the landscape poster (Depends solid /
 # Imports dashed, centre packages large and blue), sized for a slide. Packages
-# in `highlight` are red.
+# in `highlight` (those mentioned on the slide) are red; centres stay blue.
 centre_packages <- c("igraph", "network", "ggplot2", "ergm")
 
 plot_depnet <- function(g, highlight = NULL, coords = NULL) {
