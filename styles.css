@@ -53,6 +53,8 @@
 .reveal .hook .codewindow .textarea { height: 470px; padding: 12px 18px; box-sizing: border-box; overflow: hidden; }
 .reveal .hook .codewindow pre { margin: 0; box-shadow: none; }
 .reveal .hook .codewindow pre code { line-height: 1.32; max-height: none; overflow: visible; background-color: transparent; }
+/* circled words keep the printout colour (the theme paints every code span blue) */
+.reveal .hook .codewindow pre code span { color: inherit; }
 
 /* sub-points drawn with "L>" arrows in the draft */
 .reveal .arrow-list ul ul { list-style: none; padding-left: 0.6em; }
@@ -95,3 +97,23 @@
 .reveal .cell-output-display canvas,
 .reveal .cell-output-display svg,
 .reveal .cell-output-display img { display: block; margin-left: auto; margin-right: auto; }
+
+/* text beside a picture: centred on the picture, with room between bullets */
+.reveal .side-by-side { display: flex; align-items: center; gap: 40px; }
+.reveal .side-by-side > .column { flex: 1 1 auto; min-width: 0; box-sizing: border-box; }
+.reveal .side-by-side li { line-height: 1.4; }
+.reveal .side-by-side li + li { margin-top: 0.6em; }
+
+/* comparison slides: the same window on all four, with that slide's tab active.
+   The text goes back to the slides' own font and size (the window sets code style) */
+.reveal .comparison .codewindow {
+  font-family: inherit; font-size: 1em; overflow-wrap: normal; margin-bottom: 0;
+  --codewindow-header-height: 44px;
+}
+.reveal .comparison .codewindow .header { font-family: monospace; font-size: 24px; }
+.reveal .comparison .codewindow .textarea {
+  height: 530px; padding: 10px 24px; box-sizing: border-box; overflow: hidden;
+}
+
+/* a sub-heading that starts a separate part of the slide (Fixes | Limitations) */
+.reveal h3.separated { margin-top: 50px; padding-top: 40px; border-top: 2px dashed #006DAE; }
