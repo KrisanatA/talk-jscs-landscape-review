@@ -88,7 +88,7 @@ Natali Jokanovic^2^, Dianne Cook^1^ and Michael Lydeamore^1^
 
 :::
 
-## Questions: what's in this network? {.hook}
+## Question: what's in this network? {.hook}
 
 ::: {.questions}
 ::: {.fragment .mark-reset fragment-index=1}
@@ -179,7 +179,7 @@ roadmap("Data", id = "roadmap-data")
 
 ## Data analysis
 
-4 steps [workflow]{.red}: store, wrangle, plot, and model
+4 step [workflow]{.red}: store, wrangle, plot, and model
 
 ```{r}
 eda_workflow()
